@@ -331,6 +331,10 @@ h2 i{width:8px;height:8px;border:1.5px solid var(--red);transform:rotate(45deg);
 .sales-soon{cursor:default}
 .sales-soon:hover{transform:none;border-color:var(--line);box-shadow:none;background:var(--card)}
 .soon{flex:none;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;border-radius:999px;color:#ffd0d4;background:rgba(255,46,62,.14);border:1px solid rgba(255,46,62,.45)}
+html[data-variante="honneyclarck"] .tuto{min-height:104px;border-radius:16px}
+html[data-variante="honneyclarck"] .tuto-txt{padding:14px 0 14px 16px;gap:10px;max-width:62%}
+html[data-variante="honneyclarck"] .tuto-txt b{font-size:20px}
+html[data-variante="honneyclarck"] .tuto-btn{padding:7px 11px;font-size:12.5px}
 footer{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase}
 
 @media (prefers-reduced-motion:reduce){.prod,.ticket,.tuto-img{animation:none!important}.intro{display:none}.js .rise{opacity:1;transform:none}.feature::before,.socials a,.socials a svg{animation:none!important}*{transition:none!important}}
@@ -344,7 +348,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mon
    - est suivi à part dans Umami : UTM « content », tag Umami et propriété « variante » sur chaque clic.
    Le choix est gardé pendant toute la visite (y compris page Boutiques et retour). */
 (function(){
-  var VARIANTES=['clarckirl','revente'];
+  var VARIANTES=['clarckirl','honneyclarck'];
   var v=null;
   try{
     var q=new URLSearchParams(location.search).get('utm_content');
@@ -414,10 +418,10 @@ footer{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mon
     </div>
   </section>
 
-  <!-- Lien spécial du compte achat-revente Vinted : ?utm_content=revente -->
-  <section class="rise d4" data-only="revente" style="margin-bottom:6px" hidden>
+  <!-- Lien spécial du compte achat-revente HonneyClarck : ?utm_content=honneyclarck -->
+  <section class="rise d4" data-only="honneyclarck" style="margin-bottom:6px" hidden>
     <div class="welcome">
-      <small>Achat-revente · Vinted</small>
+      <small>HonneyClarck · Achat-revente</small>
       <b>Je revends sur Vinted ce que j'achète en Chine</b>
       <details class="where">
         <summary data-umami-event="Où j'achète (ouvert)"><span>🛒 Où j'achète mes produits ?</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
@@ -428,14 +432,14 @@ footer{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mon
             <li><span><b>Je reçois</b> mes colis en France</span></li>
             <li><span><b>Je revends</b> sur Vinted</span></li>
           </ol>
-          <a class="w-cta" href="https://m.lovegobuy.com/login/signup/?invite_code=U55333" target="_blank" rel="noopener" data-umami-event="Inscription LoveGoBuy (revente)">Inscris-toi avec mon lien<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
-          <p class="where-note">561 $ de coupons offerts + code <strong>Clarck</strong> : -30 % sur la livraison chaque mois</p>
+          <a class="w-cta" href="https://m.lovegobuy.com/login/signup/?invite_code=U55333" target="_blank" rel="noopener" data-umami-event="Inscription LoveGoBuy (HonneyClarck)">Inscris-toi avec mon lien<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+          <p class="where-note">561 $ de coupons offerts + code <strong>Clarck</strong> : -30 % sur la livraison chaque mois.<br>LoveGoBuy n'est qu'un intermédiaire : vérifie toujours l'authenticité du vendeur.</p>
         </div>
       </details>
     </div>
   </section>
 
-  <section class="rise d4 sensei-sec" aria-label="Conseil de Sensei" data-only="clarckirl revente" hidden>
+  <section class="rise d4 sensei-sec" aria-label="Conseil de Sensei" data-only="clarckirl" hidden>
     <div class="sensei">
       <img class="sensei-pic" src="assets/sensei.webp" alt="Sensei" width="480" height="622">
       <div class="bubble" data-html-clarckirl="&lt;b&gt;What&#x27;s an agent?&lt;/b&gt;&lt;p&gt;LoveGoBuy buys for you in China and ships it to you. It&#x27;s &lt;strong&gt;just a middleman&lt;/strong&gt;: &lt;strong&gt;always check the seller is legit&lt;/strong&gt;.&lt;/p&gt;">
@@ -467,27 +471,17 @@ footer{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mon
     </div>
   </section>
 
-  <section class="rise d5" data-only="revente" hidden>
-    <h2><i></i>Mes niches</h2>
-    <div class="grid">
-      <div class="link tile"><span class="thumb niche">👟</span><span class="txt"><b>Sneakers</b><small>Paires de marque</small></span></div>
-      <div class="link tile"><span class="thumb niche">🧥</span><span class="txt"><b>Vestes</b><small>Doudounes, coupe-vent</small></span></div>
-      <div class="link tile"><span class="thumb niche">🎧</span><span class="txt"><b>Tech</b><small>Écouteurs, montres</small></span></div>
-      <div class="link tile"><span class="thumb niche">👜</span><span class="txt"><b>Accessoires</b><small>Sacs, casquettes</small></span></div>
-    </div>
-  </section>
-
-  <section class="rise d5" data-only="revente" hidden>
+  <section class="rise d5" data-only="honneyclarck" hidden>
     <h2><i></i>Mes ventes</h2>
-    <!-- Remplacer par le lien du document : <a class="link" href="LIEN_DU_DOC" target="_blank" rel="noopener" data-umami-event="Mes ventes"> -->
+    <!-- Remplacer par le lien du document : <a class="link" href="LIEN_DU_DOC" target="_blank" rel="noopener" data-umami-event="Mes ventes (HonneyClarck)"> -->
     <a class="link sales-soon" aria-disabled="true">
       <span class="thumb niche">🧾</span>
-      <span class="txt"><b>Ce que j'ai déjà vendu</b><small>Captures de mes ventes Vinted + liens des produits</small></span>
+      <span class="txt"><b>Ce que j'ai vendu dans mes vidéos</b><small>Mes ventes Vinted + les liens pour acheter pareil</small></span>
       <span class="soon">Bientôt</span>
     </a>
   </section>
 
-  <section class="rise d5" data-only="clarckirl revente" hidden>
+  <section class="rise d5" data-only="clarckirl" hidden>
     <h2 data-html-clarckirl="&lt;i&gt;&lt;/i&gt;Tip"><i></i>Astuce</h2>
     <div class="photo-tip">
       <div class="pt-shot">
@@ -510,7 +504,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mon
     </a>
   </section>
 
-  <section class="rise d6">
+  <section class="rise d6" data-hide="honneyclarck">
     <h2 data-html-clarckirl="&lt;i&gt;&lt;/i&gt;Stores"><i></i>Boutiques</h2>
     <a class="shops" data-umami-event="Boutiques" href="boutiques.html">
       <img class="prod p1" src="data:image/webp;base64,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" alt="">
