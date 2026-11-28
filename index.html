@@ -314,6 +314,23 @@ h2 i{width:8px;height:8px;border:1.5px solid var(--red);transform:rotate(45deg);
 .photo-tip p{margin:0;padding:0 4px;font-size:13.5px;color:var(--muted)}
 .js:not(.settled) .pt-ring{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.pt-ring{animation:none!important}}
+.where{margin-top:8px}
+.where summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-radius:12px;
+  background:#fff;color:#14070a;font-weight:900;font-size:16px;box-shadow:0 6px 18px rgba(0,0,0,.35),0 0 0 4px rgba(255,46,62,.15);transition:transform .2s}
+.where summary::-webkit-details-marker{display:none}
+.where summary:active{transform:scale(.98)}
+.where summary:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.where .chev{width:20px;height:20px;flex:none;color:var(--red);transition:transform .25s}
+.where[open] .chev{transform:rotate(180deg)}
+.where:not([open]) summary{animation:ring 2.4s ease-out infinite}
+.where-body{display:flex;flex-direction:column;gap:4px;padding:12px 2px 2px}
+.where-body p{margin:0;font-size:13.5px;color:#d9d3d6}
+.where-body strong{color:#fff}
+.where-body .where-note{margin-top:6px;font-size:12px;color:var(--muted)}
+.thumb.niche{font-size:22px;color:inherit}
+.sales-soon{cursor:default}
+.sales-soon:hover{transform:none;border-color:var(--line);box-shadow:none;background:var(--card)}
+.soon{flex:none;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;border-radius:999px;color:#ffd0d4;background:rgba(255,46,62,.14);border:1px solid rgba(255,46,62,.45)}
 footer{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase}
 
 @media (prefers-reduced-motion:reduce){.prod,.ticket,.tuto-img{animation:none!important}.intro{display:none}.js .rise{opacity:1;transform:none}.feature::before,.socials a,.socials a svg{animation:none!important}*{transition:none!important}}
@@ -327,7 +344,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mon
    - est suivi à part dans Umami : UTM « content », tag Umami et propriété « variante » sur chaque clic.
    Le choix est gardé pendant toute la visite (y compris page Boutiques et retour). */
 (function(){
-  var VARIANTES=['clarckirl'];
+  var VARIANTES=['clarckirl','revente'];
   var v=null;
   try{
     var q=new URLSearchParams(location.search).get('utm_content');
@@ -397,7 +414,28 @@ footer{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mon
     </div>
   </section>
 
-  <section class="rise d4 sensei-sec" aria-label="Conseil de Sensei" data-only="clarckirl" hidden>
+  <!-- Lien spécial du compte achat-revente Vinted : ?utm_content=revente -->
+  <section class="rise d4" data-only="revente" style="margin-bottom:6px" hidden>
+    <div class="welcome">
+      <small>Achat-revente · Vinted</small>
+      <b>Je revends sur Vinted ce que j'achète en Chine</b>
+      <details class="where">
+        <summary data-umami-event="Où j'achète (ouvert)"><span>🛒 Où j'achète mes produits ?</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="where-body">
+          <p>Je commande en Chine avec l'agent <strong>LoveGoBuy</strong>, souvent bien moins cher qu'en France, puis je revends sur Vinted.</p>
+          <ol class="w-steps">
+            <li><span><b>J'achète</b> en Chine sur LoveGoBuy</span></li>
+            <li><span><b>Je reçois</b> mes colis en France</span></li>
+            <li><span><b>Je revends</b> sur Vinted</span></li>
+          </ol>
+          <a class="w-cta" href="https://m.lovegobuy.com/login/signup/?invite_code=U55333" target="_blank" rel="noopener" data-umami-event="Inscription LoveGoBuy (revente)">Inscris-toi avec mon lien<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+          <p class="where-note">561 $ de coupons offerts + code <strong>Clarck</strong> : -30 % sur la livraison chaque mois</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="rise d4 sensei-sec" aria-label="Conseil de Sensei" data-only="clarckirl revente" hidden>
     <div class="sensei">
       <img class="sensei-pic" src="assets/sensei.webp" alt="Sensei" width="480" height="622">
       <div class="bubble" data-html-clarckirl="&lt;b&gt;What&#x27;s an agent?&lt;/b&gt;&lt;p&gt;LoveGoBuy buys for you in China and ships it to you. It&#x27;s &lt;strong&gt;just a middleman&lt;/strong&gt;: &lt;strong&gt;always check the seller is legit&lt;/strong&gt;.&lt;/p&gt;">
@@ -429,7 +467,27 @@ footer{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mon
     </div>
   </section>
 
-  <section class="rise d5" data-only="clarckirl" hidden>
+  <section class="rise d5" data-only="revente" hidden>
+    <h2><i></i>Mes niches</h2>
+    <div class="grid">
+      <div class="link tile"><span class="thumb niche">👟</span><span class="txt"><b>Sneakers</b><small>Paires de marque</small></span></div>
+      <div class="link tile"><span class="thumb niche">🧥</span><span class="txt"><b>Vestes</b><small>Doudounes, coupe-vent</small></span></div>
+      <div class="link tile"><span class="thumb niche">🎧</span><span class="txt"><b>Tech</b><small>Écouteurs, montres</small></span></div>
+      <div class="link tile"><span class="thumb niche">👜</span><span class="txt"><b>Accessoires</b><small>Sacs, casquettes</small></span></div>
+    </div>
+  </section>
+
+  <section class="rise d5" data-only="revente" hidden>
+    <h2><i></i>Mes ventes</h2>
+    <!-- Remplacer par le lien du document : <a class="link" href="LIEN_DU_DOC" target="_blank" rel="noopener" data-umami-event="Mes ventes"> -->
+    <a class="link sales-soon" aria-disabled="true">
+      <span class="thumb niche">🧾</span>
+      <span class="txt"><b>Ce que j'ai déjà vendu</b><small>Captures de mes ventes Vinted + liens des produits</small></span>
+      <span class="soon">Bientôt</span>
+    </a>
+  </section>
+
+  <section class="rise d5" data-only="clarckirl revente" hidden>
     <h2 data-html-clarckirl="&lt;i&gt;&lt;/i&gt;Tip"><i></i>Astuce</h2>
     <div class="photo-tip">
       <div class="pt-shot">
