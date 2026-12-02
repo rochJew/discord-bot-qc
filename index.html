@@ -347,6 +347,20 @@ html[data-variante="honneyclarck"] .tuto-btn{padding:7px 11px;font-size:12.5px}
 .boon-sensei{flex:none;width:92px;height:auto;margin:-34px 0 -18px -8px;filter:drop-shadow(0 8px 12px rgba(0,0,0,.35));
   -webkit-mask-image:linear-gradient(180deg,#000 78%,transparent);mask-image:linear-gradient(180deg,#000 78%,transparent)}
 .boon-ticket::before{border-color:rgba(224,109,0,.4)}
+.guide{position:relative;display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:18px;text-decoration:none;color:var(--fg);
+  background:radial-gradient(110% 80% at 100% 0%,rgba(255,140,0,.22),transparent 60%),var(--card);border:1px solid rgba(255,140,0,.5);
+  box-shadow:0 0 0 5px rgba(255,140,0,.06),0 14px 30px rgba(0,0,0,.45);transition:transform .25s,box-shadow .25s}
+.guide::after{content:"";position:absolute;inset:4px;border-radius:14px;border:1px dashed rgba(255,140,0,.18);pointer-events:none}
+.guide:hover,.guide:focus-visible{transform:translateY(-3px);box-shadow:0 0 0 5px rgba(255,140,0,.12),0 0 26px rgba(255,140,0,.35);outline:none}
+.guide-top{display:flex;align-items:center;gap:12px}
+.guide-ico{width:50px;height:50px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:26px;background:linear-gradient(160deg,#ffa133,#c25a00);box-shadow:0 6px 16px rgba(255,140,0,.35)}
+.guide-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.guide-txt b{font-size:17px;font-weight:900;line-height:1.2}
+.guide-txt small{font-size:13px;color:var(--muted)}
+.guide-chips{display:flex;flex-wrap:wrap;gap:6px}
+.guide-chips span{font-size:11.5px;font-weight:500;padding:5px 10px;border-radius:999px;color:#ffe0bf;background:rgba(255,140,0,.12);border:1px solid rgba(255,140,0,.4)}
+.guide-cta{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:12px;background:#fff;color:#14070a;font-weight:900;font-size:15px;text-transform:uppercase;letter-spacing:.03em}
+.guide-cta svg{width:16px;height:16px;transition:transform .2s}.guide:hover .guide-cta svg{transform:translateX(3px)}
 footer{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase}
 
 @media (prefers-reduced-motion:reduce){.prod,.ticket,.tuto-img{animation:none!important}.intro{display:none}.js .rise{opacity:1;transform:none}.feature::before,.socials a,.socials a svg{animation:none!important}*{transition:none!important}}
@@ -558,12 +572,14 @@ html[data-variante="clarckirl"] .where:not([open]) summary, html[data-variante="
   </section>
 
   <section class="rise d5" data-only="honneyclarck" hidden>
-    <h2><i></i>Mes ventes</h2>
-    <!-- Remplacer par le lien du document : <a class="link" href="LIEN_DU_DOC" target="_blank" rel="noopener" data-umami-event="Mes ventes (HonneyClarck)"> -->
-    <a class="link sales-soon" aria-disabled="true">
-      <span class="thumb niche">🧾</span>
-      <span class="txt"><b>Ce que j'ai vendu dans mes vidéos</b><small>Mes ventes Vinted + les liens pour acheter pareil</small></span>
-      <span class="soon">Bientôt</span>
+    <h2><i></i>Mes produits</h2>
+    <a class="guide" href="https://docs.google.com/document/d/1uIPZ1kXqHZ-nEVyAa9JnWVp8iNnfopiWZA4-lqAZVv8/edit?usp=sharing" target="_blank" rel="noopener" data-umami-event="Guide produits (HonneyClarck)">
+      <span class="guide-top">
+        <span class="guide-ico" aria-hidden="true">📦</span>
+        <span class="guide-txt"><b>Les produits de mes vidéos</b><small>Mon guide resell + les vendeurs que j'utilise</small></span>
+      </span>
+      <span class="guide-chips"><span>Articles dès 1 €</span><span>Commander pas à pas</span><span>Contrôle qualité</span></span>
+      <span class="guide-cta">Voir les produits<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
     </a>
   </section>
 
