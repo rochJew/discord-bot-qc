@@ -340,11 +340,73 @@ html[data-variante="honneyclarck"] .tuto-btn{padding:7px 11px;font-size:12.5px}
 .feature.boon:hover,.feature.boon:focus-visible{box-shadow:0 0 0 6px rgba(255,140,0,.18),0 0 34px rgba(255,140,0,.45)}
 .boon-logo{background:#ffcd9a url(assets/boonbuy.webp) center/cover!important}
 .boon-ticket{position:relative;z-index:1;--r:-2deg;color:#3a1a00}
-.boon-ticket strong{color:#e06d00;font-size:clamp(40px,13vw,56px)}
+.boon-ticket strong{color:#e06d00;font-size:clamp(28px,8.5vw,36px)}
+.boon-ticket{flex:1;max-width:230px;padding:10px 12px}
+.boon-ticket span{font-size:9px;margin-top:4px}
+.boon-row{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:center;gap:4px}
+.boon-sensei{flex:none;width:92px;height:auto;margin:-34px 0 -18px -8px;filter:drop-shadow(0 8px 12px rgba(0,0,0,.35));
+  -webkit-mask-image:linear-gradient(180deg,#000 78%,transparent);mask-image:linear-gradient(180deg,#000 78%,transparent)}
 .boon-ticket::before{border-color:rgba(224,109,0,.4)}
 footer{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase}
 
 @media (prefers-reduced-motion:reduce){.prod,.ticket,.tuto-img{animation:none!important}.intro{display:none}.js .rise{opacity:1;transform:none}.feature::before,.socials a,.socials a svg{animation:none!important}*{transition:none!important}}
+/* ===== Thème orange (Boonbuy) pour les liens clarckirl et honneyclarck — généré à partir des règles rouges ===== */
+html[data-variante="clarckirl"], html[data-variante="honneyclarck"]{--red:#ff8c00;--red-deep:#c25a00;--crystal:#ff8c00;--cape:#ff8c00}
+html[data-variante="clarckirl"] .sky, html[data-variante="honneyclarck"] .sky{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(70% 40% at 50% 100%,rgba(210,100,0,.22),transparent 70%),
+    radial-gradient(50% 35% at 0% 55%,rgba(255,140,0,.10),transparent 70%),
+    radial-gradient(45% 30% at 100% 35%,rgba(60,80,200,.10),transparent 70%),
+    linear-gradient(180deg,#0b1020 0%,var(--night) 45%,#120d10 100%)}
+html[data-variante="clarckirl"] .intro .glow, html[data-variante="honneyclarck"] .intro .glow{position:absolute;inset:0;background:radial-gradient(40% 30% at 50% 32%,rgba(255,140,0,.4),transparent 70%);opacity:0}
+html[data-variante="clarckirl"] .banner::before, html[data-variante="honneyclarck"] .banner::before{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(40,30,90,.35) 0%,rgba(255,140,0,.12) 45%,transparent 60%)}
+html[data-variante="clarckirl"] .hero::before, html[data-variante="honneyclarck"] .hero::before{content:"";position:absolute;left:0;right:0;top:170px;height:220px;pointer-events:none;z-index:0;
+  background:radial-gradient(60% 50% at 50% 50%,rgba(255,140,0,.20),transparent 70%);filter:blur(6px)}
+html[data-variante="clarckirl"] .avatar, html[data-variante="honneyclarck"] .avatar{width:104px;height:104px;border-radius:50%;background:#d9d9d9;color:#111;display:grid;place-items:center;
+  border:4px solid var(--night);box-shadow:0 0 0 2px var(--crystal),0 0 26px rgba(255,140,0,.5);
+  font-family:var(--display);font-weight:900;font-size:42px;position:relative}
+html[data-variante="clarckirl"] .wm, html[data-variante="honneyclarck"] .wm{position:relative;display:block;background:linear-gradient(180deg,#fff 0%,#ffe9d1 45%,#ffa64d 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 0 #000) drop-shadow(0 0 18px rgba(255,140,0,.6))}
+html[data-variante="clarckirl"] .tag, html[data-variante="honneyclarck"] .tag{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#ffb366}
+html[data-variante="clarckirl"] h2, html[data-variante="honneyclarck"] h2{font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin:0;color:#ffe0bf;display:flex;align-items:center;gap:10px}
+html[data-variante="clarckirl"] .link:hover, html[data-variante="clarckirl"] .link:focus-visible, html[data-variante="honneyclarck"] .link:hover, html[data-variante="honneyclarck"] .link:focus-visible{background:var(--card-hi);border-color:rgba(255,140,0,.7);box-shadow:0 0 18px rgba(255,140,0,.15);transform:translateY(-2px);outline:none}
+html[data-variante="clarckirl"] .link::after, html[data-variante="honneyclarck"] .link::after{content:"";position:absolute;inset:3px;border-radius:11px;border:1px dashed rgba(255,140,0,.14);pointer-events:none}
+html[data-variante="clarckirl"] .ticket::before, html[data-variante="honneyclarck"] .ticket::before{content:"";position:absolute;inset:6px 14px;border:1.5px dashed rgba(224,109,0,.35);border-radius:8px;pointer-events:none}
+html[data-variante="clarckirl"] .ticket strong, html[data-variante="honneyclarck"] .ticket strong{display:block;font-family:var(--display);font-weight:900;font-size:clamp(34px,11vw,48px);line-height:.95;letter-spacing:-.02em;color:#e06d00}
+html[data-variante="clarckirl"] .t2 strong, html[data-variante="honneyclarck"] .t2 strong{white-space:nowrap;font-size:clamp(28px,8.5vw,40px);color:#ff8c00;text-shadow:0 0 14px rgba(255,140,0,.6)}
+html[data-variante="clarckirl"] .tuto, html[data-variante="honneyclarck"] .tuto{position:relative;display:flex;align-items:stretch;min-height:176px;border-radius:20px;overflow:hidden;text-decoration:none;color:#16080b;
+  background:radial-gradient(60% 80% at 100% 100%,rgba(255,140,0,.22),transparent 70%),radial-gradient(rgba(224,109,0,.12) 1px,transparent 1.4px) 0 0/14px 14px,#fbf7f4;
+  border:1px solid #fff;box-shadow:0 0 0 6px rgba(255,255,255,.05),0 14px 30px rgba(0,0,0,.45);transition:transform .25s,box-shadow .25s}
+html[data-variante="clarckirl"] .tuto:hover, html[data-variante="clarckirl"] .tuto:focus-visible, html[data-variante="honneyclarck"] .tuto:hover, html[data-variante="honneyclarck"] .tuto:focus-visible{transform:translateY(-3px);box-shadow:0 0 0 6px rgba(255,255,255,.08),0 0 28px rgba(255,140,0,.35);outline:none}
+html[data-variante="clarckirl"] .tuto::after, html[data-variante="honneyclarck"] .tuto::after{content:"";position:absolute;inset:7px;border-radius:14px;border:1px dashed rgba(224,109,0,.25);pointer-events:none}
+html[data-variante="clarckirl"] .tuto-btn, html[data-variante="honneyclarck"] .tuto-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border-radius:10px;background:var(--red);color:#fff;font-weight:700;font-size:14px;box-shadow:0 4px 14px rgba(255,140,0,.4)}
+html[data-variante="clarckirl"] .shops, html[data-variante="honneyclarck"] .shops{position:relative;display:grid;place-items:center;aspect-ratio:16/11;max-width:100%;border-radius:20px;overflow:hidden;text-decoration:none;color:#fff;
+  background:radial-gradient(55% 55% at 50% 50%,rgba(255,140,0,.28),transparent 70%),linear-gradient(160deg,#141020,#0b0d14);
+  border:1px solid rgba(255,255,255,.14);box-shadow:0 14px 30px rgba(0,0,0,.45);transition:transform .25s,box-shadow .25s}
+html[data-variante="clarckirl"] .shops:hover, html[data-variante="clarckirl"] .shops:focus-visible, html[data-variante="honneyclarck"] .shops:hover, html[data-variante="honneyclarck"] .shops:focus-visible{transform:translateY(-3px);box-shadow:0 0 28px rgba(255,140,0,.35);border-color:rgba(255,140,0,.6);outline:none}
+html[data-variante="clarckirl"] .shops-title small, html[data-variante="honneyclarck"] .shops-title small{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#ffb366}
+html[data-variante="clarckirl"] .shops-title b, html[data-variante="honneyclarck"] .shops-title b{font-family:var(--display);font-weight:900;font-style:italic;text-transform:uppercase;font-size:clamp(26px,8vw,36px);line-height:.95;letter-spacing:-.01em;
+  text-shadow:0 3px 0 #000,0 0 18px rgba(255,140,0,.5)}
+html[data-variante="clarckirl"] .welcome, html[data-variante="honneyclarck"] .welcome{position:relative;display:flex;flex-direction:column;gap:4px;padding:14px 16px 14px 18px;border-radius:16px;background:var(--card);border:1px solid rgba(255,140,0,.45);
+  box-shadow:0 0 0 6px rgba(255,140,0,.05);overflow:hidden}
+html[data-variante="clarckirl"] .welcome small, html[data-variante="honneyclarck"] .welcome small{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#ffb366}
+html[data-variante="clarckirl"] .w-steps li::before, html[data-variante="honneyclarck"] .w-steps li::before{content:counter(w);flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:11px;color:#fff;background:linear-gradient(160deg,#ffa133,#b85400)}
+html[data-variante="clarckirl"] .w-cta, html[data-variante="honneyclarck"] .w-cta{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;margin-top:6px;padding:10px 14px;border-radius:10px;background:var(--red);color:#fff;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 4px 14px rgba(255,140,0,.4)}
+html[data-variante="clarckirl"] .bubble, html[data-variante="honneyclarck"] .bubble{position:relative;flex:1;min-width:0;margin-top:-26px;padding:13px 15px;border-radius:18px;color:#16080b;
+  background:radial-gradient(rgba(224,109,0,.10) 1px,transparent 1.4px) 0 0/14px 14px,#fbf7f4;box-shadow:0 14px 30px rgba(0,0,0,.45)}
+html[data-variante="clarckirl"] .bubble::after, html[data-variante="honneyclarck"] .bubble::after{content:"";position:absolute;inset:5px;border-radius:14px;border:1px dashed rgba(224,109,0,.25);pointer-events:none}
+html[data-variante="clarckirl"] .bubble b, html[data-variante="honneyclarck"] .bubble b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#e06d00;margin-bottom:4px}
+html[data-variante="clarckirl"] .bubble strong, html[data-variante="honneyclarck"] .bubble strong{color:#e06d00}
+html[data-variante="clarckirl"] .pt-ring, html[data-variante="honneyclarck"] .pt-ring{position:absolute;left:74.6%;top:34.5%;width:clamp(26px,9vw,40px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);
+  border:2.5px solid var(--red);box-shadow:0 0 0 3px rgba(255,140,0,.25),0 0 14px rgba(255,140,0,.6);animation:ptPulse 1.6s ease-out infinite}
+html[data-variante="clarckirl"] .where summary, html[data-variante="honneyclarck"] .where summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-radius:12px;
+  background:#fff;color:#14070a;font-weight:900;font-size:16px;box-shadow:0 6px 18px rgba(0,0,0,.35),0 0 0 4px rgba(255,140,0,.15);transition:transform .2s}
+html[data-variante="clarckirl"] .soon, html[data-variante="honneyclarck"] .soon{flex:none;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;border-radius:999px;color:#ffe0bf;background:rgba(255,140,0,.14);border:1px solid rgba(255,140,0,.45)}
+html[data-variante="clarckirl"] .sky .deco, html[data-variante="honneyclarck"] .sky .deco{stroke:#ff8c00}
+html[data-variante="clarckirl"] .sky .deco g, html[data-variante="honneyclarck"] .sky .deco g{fill:#ff8c00}
+@keyframes ringO{0%{box-shadow:0 0 0 0 rgba(255,140,0,.5)}70%,100%{box-shadow:0 0 0 9px rgba(255,140,0,0)}}
+html[data-variante="clarckirl"] .where:not([open]) summary, html[data-variante="clarckirl"] .cbtn, html[data-variante="honneyclarck"] .where:not([open]) summary, html[data-variante="honneyclarck"] .cbtn{animation-name:ringO}
 </style>
 
 <script>
@@ -448,7 +510,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mon
 
   <section class="rise d4 sensei-sec" aria-label="Conseil de Sensei" data-only="clarckirl" hidden>
     <div class="sensei">
-      <img class="sensei-pic" src="assets/sensei.webp" alt="Sensei" width="480" height="622">
+      <img class="sensei-pic" src="assets/sensei.webp" data-src-clarckirl="assets/sensei-orange.webp" alt="Sensei" width="480" height="622">
       <div class="bubble" data-html-clarckirl="&lt;b&gt;What&#x27;s an agent?&lt;/b&gt;&lt;p&gt;Boonbuy buys for you in China and ships it to you. It&#x27;s &lt;strong&gt;just a middleman&lt;/strong&gt;: &lt;strong&gt;always check the seller is legit&lt;/strong&gt;.&lt;/p&gt;">
         <b>C'est quoi un agent ?</b>
         <p>LoveGoBuy achète pour toi sur les sites chinois, reçoit tes articles dans son entrepôt puis te les envoie. Mais c'est <strong>juste un intermédiaire</strong> : <strong>vérifie toujours l'authenticité</strong> du vendeur avant d'acheter.</p>
@@ -464,7 +526,10 @@ footer{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mon
         <span class="logo boon-logo" role="img" aria-label="Logo Boonbuy"></span>
         <div><b>Boonbuy</b><small data-text-clarckirl="The agent I use">L'agent que j'utilise</small></div>
       </div>
-      <div class="ticket t1 boon-ticket"><strong>-40%</strong><span data-text-clarckirl="coupon when you sign up with my link">coupon à l'inscription avec mon lien</span></div>
+      <div class="boon-row">
+        <img class="boon-sensei" src="assets/sensei-orange.webp" alt="" width="480" height="622" data-only="honneyclarck" hidden>
+        <div class="ticket t1 boon-ticket"><strong>-40%</strong><span data-text-clarckirl="coupon when you sign up with my link">coupon à l'inscription avec mon lien</span></div>
+      </div>
       <span class="cta" data-text-clarckirl="Sign up here">Inscris-toi ici</span>
     </a>
   </section>
@@ -597,6 +662,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mon
   document.querySelectorAll('[data-only]').forEach(function(el){if(has(el.getAttribute('data-only')))el.hidden=false;else el.remove()});
   document.querySelectorAll('[data-hide]').forEach(function(el){if(has(el.getAttribute('data-hide')))el.remove()});
   if(v)document.querySelectorAll('[data-text-'+v+']').forEach(function(el){el.textContent=el.getAttribute('data-text-'+v)});
+  if(v)document.querySelectorAll('[data-src-'+v+']').forEach(function(el){el.src=el.getAttribute('data-src-'+v)});
   if(v)document.querySelectorAll('[data-html-'+v+']').forEach(function(el){el.innerHTML=el.getAttribute('data-html-'+v)});
   document.querySelectorAll('[data-umami-event]').forEach(function(el){el.setAttribute('data-umami-event-variante',v||'normal')});
 })();
