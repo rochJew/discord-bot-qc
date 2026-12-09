@@ -361,6 +361,12 @@ html[data-variante="honneyclarck"] .tuto-btn{padding:7px 11px;font-size:12.5px}
 .guide-chips span{font-size:11.5px;font-weight:500;padding:5px 10px;border-radius:999px;color:#ffe0bf;background:rgba(255,140,0,.12);border:1px solid rgba(255,140,0,.4)}
 .guide-cta{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:12px;background:#fff;color:#14070a;font-weight:900;font-size:15px;text-transform:uppercase;letter-spacing:.03em}
 .guide-cta svg{width:16px;height:16px;transition:transform .2s}.guide:hover .guide-cta svg{transform:translateX(3px)}
+/* Encadré « ouvrir dans le navigateur » (navigateurs intégrés TikTok / Instagram) */
+.open-tip{position:relative;z-index:2;display:flex;align-items:center;gap:10px;margin:10px 0 0;padding:9px 12px;border-radius:12px;font-size:12.5px;line-height:1.35;
+  color:var(--fg);background:rgba(18,23,34,.92);border:1px solid var(--red);box-shadow:0 0 0 3px rgba(255,46,62,.12),0 8px 18px rgba(0,0,0,.4)}
+.open-tip b{color:#fff;white-space:nowrap}
+.ot-ico{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:18px;font-weight:900;color:#fff;background:var(--red)}
+html[data-variante="clarckirl"] .open-tip, html[data-variante="honneyclarck"] .open-tip{box-shadow:0 0 0 3px rgba(255,140,0,.15),0 8px 18px rgba(0,0,0,.4)}
 footer{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase}
 
 @media (prefers-reduced-motion:reduce){.prod,.ticket,.tuto-img{animation:none!important}.intro{display:none}.js .rise{opacity:1;transform:none}.feature::before,.socials a,.socials a svg{animation:none!important}*{transition:none!important}}
@@ -477,6 +483,7 @@ html[data-variante="clarckirl"] .where:not([open]) summary, html[data-variante="
 </div>
 
 <div class="wrap">
+  <p class="open-tip" data-html-clarckirl="&lt;span class=&quot;ot-ico&quot; aria-hidden=&quot;true&quot;&gt;⋮&lt;/span&gt;&lt;span&gt;Links not opening? Tap &lt;b&gt;⋮&lt;/b&gt; at the top right, then &lt;b&gt;“Open in browser”&lt;/b&gt;.&lt;/span&gt;"><span class="ot-ico" aria-hidden="true">⋮</span><span>Les liens ne s'ouvrent pas ? Touche <b>⋮</b> en haut à droite, puis <b>« Ouvrir dans le navigateur »</b>.</span></p>
   <header class="hero">
     <div class="banner rise d1" role="img" aria-label="Entrepôt de colis en Chine">
       <span class="loc" data-html-clarckirl="&lt;b&gt;●&lt;/b&gt; Live from China"><b>●</b> En direct de Chine</span>
@@ -507,7 +514,7 @@ html[data-variante="clarckirl"] .where:not([open]) summary, html[data-variante="
     <div class="welcome">
       <small>HonneyClarck · Achat-revente</small>
       <b>Je revends sur Vinted ce que j'achète en Chine</b>
-      <details class="where">
+      <details class="where" open>
         <summary data-umami-event="Où j'achète (ouvert)"><span>🛒 Où j'achète mes produits ?</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <div class="where-body">
           <p>Je commande en Chine avec l'agent <strong>Boonbuy</strong>, souvent bien moins cher qu'en France, puis je revends sur Vinted.</p>
@@ -534,7 +541,7 @@ html[data-variante="clarckirl"] .where:not([open]) summary, html[data-variante="
   </section>
 
   <!-- Carte Boonbuy : remplace LoveGoBuy pour les comptes @clarck.irl et HonneyClarck -->
-  <section class="rise d4" data-only="clarckirl honneyclarck" hidden>
+  <section class="rise d4" data-only="clarckirl" hidden>
     <h2 data-html-clarckirl="&lt;i&gt;&lt;/i&gt;My agent"><i></i>Mon agent</h2>
     <a class="feature boon" data-umami-event="Inscription Boonbuy" href="https://m.boonbuy.com/pages/register/index?inviteCode=44O1KTNNK" target="_blank" rel="noopener">
       <div class="feature-top">
@@ -573,7 +580,7 @@ html[data-variante="clarckirl"] .where:not([open]) summary, html[data-variante="
 
   <section class="rise d5" data-only="honneyclarck" hidden>
     <h2><i></i>Mes produits</h2>
-    <a class="guide" href="https://docs.google.com/document/d/1uIPZ1kXqHZ-nEVyAa9JnWVp8iNnfopiWZA4-lqAZVv8/edit?usp=sharing" target="_blank" rel="noopener" data-umami-event="Guide produits (HonneyClarck)">
+    <a class="guide" href="https://docs.google.com/document/d/1uIPZ1kXqHZ-nEVyAa9JnWVp8iNnfopiWZA4-lqAZVv8/mobilebasic" target="_blank" rel="noopener" data-umami-event="Guide produits (HonneyClarck)">
       <span class="guide-top">
         <span class="guide-ico" aria-hidden="true">📦</span>
         <span class="guide-txt"><b>Les produits de mes vidéos</b><small>Mon guide resell + les vendeurs que j'utilise</small></span>
@@ -596,7 +603,7 @@ html[data-variante="clarckirl"] .where:not([open]) summary, html[data-variante="
     </div>
   </section>
 
-  <section class="rise d6" data-hide="clarckirl">
+  <section class="rise d6" data-hide="clarckirl honneyclarck">
     <h2><i></i>Tuto</h2>
     <a class="tuto" data-umami-event="Tuto" href="https://vm.tiktok.com/ZN8ycLX1D/" target="_blank" rel="noopener">
       <div class="tuto-txt">
@@ -682,6 +689,12 @@ html[data-variante="clarckirl"] .where:not([open]) summary, html[data-variante="
   if(v)document.querySelectorAll('[data-src-'+v+']').forEach(function(el){el.src=el.getAttribute('data-src-'+v)});
   if(v)document.querySelectorAll('[data-html-'+v+']').forEach(function(el){el.innerHTML=el.getAttribute('data-html-'+v)});
   document.querySelectorAll('[data-umami-event]').forEach(function(el){el.setAttribute('data-umami-event-variante',v||'normal')});
+  // Navigateurs intégrés (TikTok, Instagram, Facebook, Snapchat) : ils ignorent parfois les liens « nouvel onglet ».
+  // On y ouvre donc les liens dans le même onglet.
+  if(/musical_ly|Bytedance|TikTok|Instagram|FBAN|FBAV|Snapchat/i.test(navigator.userAgent)){
+    document.documentElement.classList.add('in-app');
+    document.querySelectorAll('a[target="_blank"]').forEach(function(a){a.removeAttribute('target')});
+  }
 })();
 </script>
 </body>
