@@ -378,6 +378,26 @@ html[data-variante="clarckirl"] .open-tip, html[data-variante="honneyclarck"] .o
 .feature.boon-red .t1 strong{color:#e8461a}
 .feature.boon-red .t1::before{border-color:rgba(232,70,26,.4)}
 .feature.boon-red .t2 strong{color:#ff7a2e;text-shadow:0 0 14px rgba(255,122,46,.6)}
+/* Touches rouge-orangé (cohérence avec la carte Boonbuy) — page principale uniquement */
+html:not([data-variante]) .sky{background:
+    radial-gradient(70% 40% at 50% 100%,rgba(220,60,30,.24),transparent 70%),
+    radial-gradient(50% 35% at 0% 55%,rgba(255,46,62,.10),transparent 70%),
+    radial-gradient(45% 30% at 100% 35%,rgba(255,110,40,.10),transparent 70%),
+    linear-gradient(180deg,#0b1020 0%,var(--night) 45%,#130d0c 100%)}
+html:not([data-variante]) .wm{background:linear-gradient(180deg,#fff 0%,#ffe3dc 45%,#ff7a52 100%);-webkit-background-clip:text;background-clip:text}
+html:not([data-variante]) .wordmark::after{background:linear-gradient(90deg,transparent,#ff2e3e 30%,#ff7a2e 70%,transparent);box-shadow:0 0 12px rgba(255,90,40,.8)}
+html:not([data-variante]) .banner .loc b{color:#ff6a2a}
+html:not([data-variante]) h2 i{border-color:#ff5a2a;box-shadow:0 0 8px rgba(255,90,40,.9)}
+html:not([data-variante]) h2::after{background:linear-gradient(90deg,rgba(255,90,40,.45),var(--line) 35%,transparent)}
+html:not([data-variante]) .ot-ico{background:linear-gradient(160deg,#ff7a2e,#e8231f)}
+html:not([data-variante]) .open-tip{border-color:#f2541c;box-shadow:0 0 0 3px rgba(242,84,28,.14),0 8px 18px rgba(0,0,0,.4)}
+html:not([data-variante]) .tuto-btn{background:linear-gradient(120deg,#ff2e3e,#ff6a2a);box-shadow:0 4px 14px rgba(255,80,40,.45)}
+html:not([data-variante]) .tuto-txt b em{color:#ff5a1f}
+html:not([data-variante]) .tuto.is-soon .tuto-btn{background:#16080b;box-shadow:none}
+html:not([data-variante]) .shops{background:radial-gradient(55% 55% at 50% 50%,rgba(255,80,40,.30),transparent 70%),linear-gradient(160deg,#141020,#0b0d14)}
+html:not([data-variante]) .shops-title small{color:#ff9a6a}
+html:not([data-variante]) .shops-title b{text-shadow:0 3px 0 #000,0 0 18px rgba(255,90,40,.55)}
+html:not([data-variante]) .shops:hover,html:not([data-variante]) .shops:focus-visible{box-shadow:0 0 28px rgba(255,90,40,.4);border-color:rgba(255,100,40,.6)}
 button.tuto{width:100%;padding:0;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button.tuto:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .tuto.is-soon .tuto-btn{background:#16080b}
