@@ -371,6 +371,13 @@ html[data-variante="clarckirl"] .open-tip, html[data-variante="honneyclarck"] .o
 .tickets .t1 strong{font-size:clamp(30px,10vw,48px)}
 .tickets .ticket span{white-space:nowrap;letter-spacing:.08em}
 @media (max-width:359px){.tickets .ticket span{font-size:9px;letter-spacing:.04em}}
+/* Carte Boonbuy de la page principale : rouge-orangé (entre la DA rouge du site et l'orange Boonbuy) */
+.feature.boon-red{background:radial-gradient(90% 70% at 85% 10%,#ff9a4a 0%,transparent 60%),radial-gradient(80% 60% at 0% 100%,#7a1208 0%,transparent 70%),linear-gradient(160deg,#f2541c,#a8180f);
+  box-shadow:0 0 0 6px rgba(255,90,30,.10),0 18px 40px rgba(0,0,0,.5)}
+.feature.boon-red:hover,.feature.boon-red:focus-visible{box-shadow:0 0 0 6px rgba(255,90,30,.18),0 0 34px rgba(255,90,30,.45)}
+.feature.boon-red .t1 strong{color:#e8461a}
+.feature.boon-red .t1::before{border-color:rgba(232,70,26,.4)}
+.feature.boon-red .t2 strong{color:#ff7a2e;text-shadow:0 0 14px rgba(255,122,46,.6)}
 button.tuto{width:100%;padding:0;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button.tuto:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .tuto.is-soon .tuto-btn{background:#16080b}
@@ -565,15 +572,15 @@ html[data-variante="clarckirl"] .where:not([open]) summary, html[data-variante="
   <section class="rise d4" style="margin-top:14px" data-hide="clarckirl honneyclarck">
     <h2 data-html-clarckirl="&lt;i&gt;&lt;/i&gt;My agent"><i></i>Mon agent</h2>
     <div class="feature-wrap">
-    <a class="feature" data-umami-event="Inscription Boonbuy" href="https://m.boonbuy.com/pages/register/index?inviteCode=44O1KTNNK" target="_blank" rel="noopener">
+    <a class="feature boon-red" data-umami-event="Inscription Boonbuy" href="https://m.boonbuy.com/pages/register/index?inviteCode=44O1KTNNK" target="_blank" rel="noopener">
       <div class="feature-top">
         <span class="logo boon-logo" role="img" aria-label="Logo Boonbuy"></span>
         <div><b>Boonbuy</b><small data-text-clarckirl="The agent I use">L'agent que j'utilise</small></div>
         <span class="pill">Inscription</span>
       </div>
       <div class="tickets">
-        <div class="ticket t1"><strong>500 $</strong><span data-text-clarckirl="in coupons">en coupons</span></div>
-        <div class="ticket t2"><strong>-40%</strong><span data-text-clarckirl="when you sign up">à l'inscription</span></div>
+        <div class="ticket t1"><strong>-40%</strong><span data-text-clarckirl="when you sign up">à l'inscription</span></div>
+        <div class="ticket t2"><strong>500 $</strong><span data-text-clarckirl="in coupons">en coupons</span></div>
       </div>
       <span class="cta" data-text-clarckirl="Sign up here">Inscris-toi ici</span>
     </a>
