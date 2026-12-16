@@ -1,5 +1,5 @@
 # Génère produits.html à partir de la liste P (nom, lien Boonbuy, prix achat, prix revente, note).
-# Photos : assets/produits/pNN.webp (480x600, recadrées depuis les captures Vinted du Google Doc).
+# Photos : assets/produits/pNN.webp = captures Vinted entières du Google Doc (preuve de vente), 480 px de large.
 # Usage : python3 outils/generer_produits.py (depuis la racine du dépôt)
 import html
 E=html.escape
@@ -25,7 +25,7 @@ ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="
 cards=[]
 for i,(n,u,a,v,note) in enumerate(P,1):
     cards.append(f'''      <a class="prod" style="--i:{i}" href="{u}" target="_blank" rel="noopener" data-umami-event="Produit : {E(n)}">
-        <span class="prod-img"><img src="assets/produits/p{i:02d}.webp" alt="{E(n)}" width="480" height="600" loading="{'eager' if i<=4 else 'lazy'}"><span class="sold">✓ Vendu sur Vinted</span></span>
+        <span class="prod-img"><img src="assets/produits/p{i:02d}.webp" alt="{E(n)} : capture de la vente sur Vinted" width="480" height="800" loading="{'eager' if i<=4 else 'lazy'}"></span>
         <span class="prod-body">
           <b>{E(n)}</b>{f'<small>{E(note)}</small>' if note else ''}
           <span class="prices"><span class="buy"><i>Acheté</i>{E(a)}</span><span class="sell"><i>Revendu</i>{E(v)}</span></span>
@@ -88,9 +88,8 @@ section{{display:flex;flex-direction:column;gap:12px}}
   transition:transform .25s,border-color .25s,box-shadow .25s;animation:rise .6s cubic-bezier(.16,.8,.2,1) calc(.05s * var(--i)) both}}
 @keyframes rise{{from{{opacity:0;transform:translateY(12px)}}to{{opacity:1;transform:none}}}}
 .prod:hover,.prod:focus-visible{{transform:translateY(-3px);border-color:rgba(255,140,0,.7);box-shadow:0 0 20px rgba(255,140,0,.25);outline:none}}
-.prod-img{{position:relative;display:block;aspect-ratio:4/5;background:#1a1612}}
-.prod-img img{{display:block;width:100%;height:100%;object-fit:cover}}
-.sold{{position:absolute;left:8px;bottom:8px;font-size:10.5px;font-weight:700;padding:4px 8px;border-radius:999px;color:#fff;background:rgba(9,177,119,.92)}}
+.prod-img{{position:relative;display:block;aspect-ratio:480/887;background:#151b1b}}
+.prod-img img{{display:block;width:100%;height:100%;object-fit:contain;object-position:top center}}
 .prod-body{{display:flex;flex-direction:column;gap:6px;padding:10px 10px 12px}}
 .prod-body b{{font-size:14px;line-height:1.2}}
 .prod-body small{{font-size:11.5px;color:var(--muted);margin-top:-3px}}
@@ -120,7 +119,7 @@ footer{{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mo
   <header class="head">
     <small>HonneyClarck · Achat-revente</small>
     <h1>Mes produits &amp; fournisseurs</h1>
-    <p>Ce que j'achète en Chine via Boonbuy et que je revends sur Vinted. Touche un produit pour ouvrir son fournisseur.</p>
+    <p>Ce que j'achète en Chine via Boonbuy et que je revends sur Vinted, avec la capture de chaque vente. Touche un produit pour ouvrir son fournisseur.</p>
   </header>
 
   <section>

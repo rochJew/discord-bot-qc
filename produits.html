@@ -54,9 +54,8 @@ section{display:flex;flex-direction:column;gap:12px}
   transition:transform .25s,border-color .25s,box-shadow .25s;animation:rise .6s cubic-bezier(.16,.8,.2,1) calc(.05s * var(--i)) both}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .prod:hover,.prod:focus-visible{transform:translateY(-3px);border-color:rgba(255,140,0,.7);box-shadow:0 0 20px rgba(255,140,0,.25);outline:none}
-.prod-img{position:relative;display:block;aspect-ratio:4/5;background:#1a1612}
-.prod-img img{display:block;width:100%;height:100%;object-fit:cover}
-.sold{position:absolute;left:8px;bottom:8px;font-size:10.5px;font-weight:700;padding:4px 8px;border-radius:999px;color:#fff;background:rgba(9,177,119,.92)}
+.prod-img{position:relative;display:block;aspect-ratio:480/887;background:#151b1b}
+.prod-img img{display:block;width:100%;height:100%;object-fit:contain;object-position:top center}
 .prod-body{display:flex;flex-direction:column;gap:6px;padding:10px 10px 12px}
 .prod-body b{font-size:14px;line-height:1.2}
 .prod-body small{font-size:11.5px;color:var(--muted);margin-top:-3px}
@@ -86,7 +85,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mon
   <header class="head">
     <small>HonneyClarck · Achat-revente</small>
     <h1>Mes produits &amp; fournisseurs</h1>
-    <p>Ce que j'achète en Chine via Boonbuy et que je revends sur Vinted. Touche un produit pour ouvrir son fournisseur.</p>
+    <p>Ce que j'achète en Chine via Boonbuy et que je revends sur Vinted, avec la capture de chaque vente. Touche un produit pour ouvrir son fournisseur.</p>
   </header>
 
   <section>
@@ -108,7 +107,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mon
     <h2><i></i>Mes produits vendus · 15</h2>
     <div class="grid">
       <a class="prod" style="--i:1" href="https://boonbuy.cc/gXW5nOcd" target="_blank" rel="noopener" data-umami-event="Produit : Peluche canette">
-        <span class="prod-img"><img src="assets/produits/p01.webp" alt="Peluche canette" width="480" height="600" loading="eager"><span class="sold">✓ Vendu sur Vinted</span></span>
+        <span class="prod-img"><img src="assets/produits/p01.webp" alt="Peluche canette : capture de la vente sur Vinted" width="480" height="800" loading="eager"></span>
         <span class="prod-body">
           <b>Peluche canette</b><small>Vendue 3 fois</small>
           <span class="prices"><span class="buy"><i>Acheté</i>2 €</span><span class="sell"><i>Revendu</i>16 à 22 €</span></span>
@@ -116,7 +115,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mon
         </span>
       </a>
       <a class="prod" style="--i:2" href="https://boonbuy.cc/UnxWnQ78" target="_blank" rel="noopener" data-umami-event="Produit : Montre squelette rouge">
-        <span class="prod-img"><img src="assets/produits/p02.webp" alt="Montre squelette rouge" width="480" height="600" loading="eager"><span class="sold">✓ Vendu sur Vinted</span></span>
+        <span class="prod-img"><img src="assets/produits/p02.webp" alt="Montre squelette rouge : capture de la vente sur Vinted" width="480" height="800" loading="eager"></span>
         <span class="prod-body">
           <b>Montre squelette rouge</b>
           <span class="prices"><span class="buy"><i>Acheté</i>5 €</span><span class="sell"><i>Revendu</i>20 €</span></span>
@@ -124,7 +123,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mon
         </span>
       </a>
       <a class="prod" style="--i:3" href="https://boonbuy.cc/Dz1Jq7xS" target="_blank" rel="noopener" data-umami-event="Produit : Tapis chat">
-        <span class="prod-img"><img src="assets/produits/p03.webp" alt="Tapis chat" width="480" height="600" loading="eager"><span class="sold">✓ Vendu sur Vinted</span></span>
+        <span class="prod-img"><img src="assets/produits/p03.webp" alt="Tapis chat : capture de la vente sur Vinted" width="480" height="800" loading="eager"></span>
         <span class="prod-body">
           <b>Tapis chat</b>
           <span class="prices"><span class="buy"><i>Acheté</i>1 €</span><span class="sell"><i>Revendu</i>29 €</span></span>
@@ -132,7 +131,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mon
         </span>
       </a>
       <a class="prod" style="--i:4" href="https://boonbuy.cc/OFbr9EeY" target="_blank" rel="noopener" data-umami-event="Produit : Montre style Casio">
-        <span class="prod-img"><img src="assets/produits/p04.webp" alt="Montre style Casio" width="480" height="600" loading="eager"><span class="sold">✓ Vendu sur Vinted</span></span>
+        <span class="prod-img"><img src="assets/produits/p04.webp" alt="Montre style Casio : capture de la vente sur Vinted" width="480" height="800" loading="eager"></span>
         <span class="prod-body">
           <b>Montre style Casio</b>
           <span class="prices"><span class="buy"><i>Acheté</i>1 €</span><span class="sell"><i>Revendu</i>10,99 €</span></span>
@@ -140,7 +139,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mon
         </span>
       </a>
       <a class="prod" style="--i:5" href="https://boonbuy.cc/6TXhVUyW" target="_blank" rel="noopener" data-umami-event="Produit : Tapis vinyle">
-        <span class="prod-img"><img src="assets/produits/p05.webp" alt="Tapis vinyle" width="480" height="600" loading="lazy"><span class="sold">✓ Vendu sur Vinted</span></span>
+        <span class="prod-img"><img src="assets/produits/p05.webp" alt="Tapis vinyle : capture de la vente sur Vinted" width="480" height="800" loading="lazy"></span>
         <span class="prod-body">
           <b>Tapis vinyle</b>
           <span class="prices"><span class="buy"><i>Acheté</i>2 €</span><span class="sell"><i>Revendu</i>17 €</span></span>
@@ -148,7 +147,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mon
         </span>
       </a>
       <a class="prod" style="--i:6" href="https://boonbuy.cc/rSuRVUot" target="_blank" rel="noopener" data-umami-event="Produit : Tapis de bureau japonais">
-        <span class="prod-img"><img src="assets/produits/p06.webp" alt="Tapis de bureau japonais" width="480" height="600" loading="lazy"><span class="sold">✓ Vendu sur Vinted</span></span>
+        <span class="prod-img"><img src="assets/produits/p06.webp" alt="Tapis de bureau japonais : capture de la vente sur Vinted" width="480" height="800" loading="lazy"></span>
         <span class="prod-body">
           <b>Tapis de bureau japonais</b>
           <span class="prices"><span class="buy"><i>Acheté</i>1 €</span><span class="sell"><i>Revendu</i>15 €</span></span>
@@ -156,7 +155,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mon
         </span>
       </a>
       <a class="prod" style="--i:7" href="https://boonbuy.cc/hsN2ZuPN" target="_blank" rel="noopener" data-umami-event="Produit : Tapis billet">
-        <span class="prod-img"><img src="assets/produits/p07.webp" alt="Tapis billet" width="480" height="600" loading="lazy"><span class="sold">✓ Vendu sur Vinted</span></span>
+        <span class="prod-img"><img src="assets/produits/p07.webp" alt="Tapis billet : capture de la vente sur Vinted" width="480" height="800" loading="lazy"></span>
         <span class="prod-body">
           <b>Tapis billet</b>
           <span class="prices"><span class="buy"><i>Acheté</i>1 €</span><span class="sell"><i>Revendu</i>18 €</span></span>
@@ -164,7 +163,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mon
         </span>
       </a>
       <a class="prod" style="--i:8" href="https://boonbuy.cc/0STU6I5H" target="_blank" rel="noopener" data-umami-event="Produit : Chapka à lunettes">
-        <span class="prod-img"><img src="assets/produits/p08.webp" alt="Chapka à lunettes" width="480" height="600" loading="lazy"><span class="sold">✓ Vendu sur Vinted</span></span>
+        <span class="prod-img"><img src="assets/produits/p08.webp" alt="Chapka à lunettes : capture de la vente sur Vinted" width="480" height="800" loading="lazy"></span>
         <span class="prod-body">
           <b>Chapka à lunettes</b>
           <span class="prices"><span class="buy"><i>Acheté</i>4 €</span><span class="sell"><i>Revendu</i>41 €</span></span>
@@ -172,7 +171,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mon
         </span>
       </a>
       <a class="prod" style="--i:9" href="https://boonbuy.cc/NgFRj7ii" target="_blank" rel="noopener" data-umami-event="Produit : Montre Japan Style">
-        <span class="prod-img"><img src="assets/produits/p09.webp" alt="Montre Japan Style" width="480" height="600" loading="lazy"><span class="sold">✓ Vendu sur Vinted</span></span>
+        <span class="prod-img"><img src="assets/produits/p09.webp" alt="Montre Japan Style : capture de la vente sur Vinted" width="480" height="800" loading="lazy"></span>
         <span class="prod-body">
           <b>Montre Japan Style</b>
           <span class="prices"><span class="buy"><i>Acheté</i>5 €</span><span class="sell"><i>Revendu</i>59,99 €</span></span>
@@ -180,7 +179,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mon
         </span>
       </a>
       <a class="prod" style="--i:10" href="https://boonbuy.cc/TP3hV4Wl" target="_blank" rel="noopener" data-umami-event="Produit : Tapis de souris XXL manga">
-        <span class="prod-img"><img src="assets/produits/p10.webp" alt="Tapis de souris XXL manga" width="480" height="600" loading="lazy"><span class="sold">✓ Vendu sur Vinted</span></span>
+        <span class="prod-img"><img src="assets/produits/p10.webp" alt="Tapis de souris XXL manga : capture de la vente sur Vinted" width="480" height="800" loading="lazy"></span>
         <span class="prod-body">
           <b>Tapis de souris XXL manga</b>
           <span class="prices"><span class="buy"><i>Acheté</i>1 €</span><span class="sell"><i>Revendu</i>22,50 €</span></span>
@@ -188,7 +187,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mon
         </span>
       </a>
       <a class="prod" style="--i:11" href="https://boonbuy.cc/YC8BZdM2" target="_blank" rel="noopener" data-umami-event="Produit : Ceinture « La Cène »">
-        <span class="prod-img"><img src="assets/produits/p11.webp" alt="Ceinture « La Cène »" width="480" height="600" loading="lazy"><span class="sold">✓ Vendu sur Vinted</span></span>
+        <span class="prod-img"><img src="assets/produits/p11.webp" alt="Ceinture « La Cène » : capture de la vente sur Vinted" width="480" height="800" loading="lazy"></span>
         <span class="prod-body">
           <b>Ceinture « La Cène »</b>
           <span class="prices"><span class="buy"><i>Acheté</i>1 €</span><span class="sell"><i>Revendu</i>10 €</span></span>
@@ -196,7 +195,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mon
         </span>
       </a>
       <a class="prod" style="--i:12" href="https://boonbuy.cc/6AsSoQm3" target="_blank" rel="noopener" data-umami-event="Produit : Veste zippée réversible">
-        <span class="prod-img"><img src="assets/produits/p12.webp" alt="Veste zippée réversible" width="480" height="600" loading="lazy"><span class="sold">✓ Vendu sur Vinted</span></span>
+        <span class="prod-img"><img src="assets/produits/p12.webp" alt="Veste zippée réversible : capture de la vente sur Vinted" width="480" height="800" loading="lazy"></span>
         <span class="prod-body">
           <b>Veste zippée réversible</b>
           <span class="prices"><span class="buy"><i>Acheté</i>8 €</span><span class="sell"><i>Revendu</i>27 €</span></span>
@@ -204,7 +203,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mon
         </span>
       </a>
       <a class="prod" style="--i:13" href="https://boonbuy.cc/2ZeogplC" target="_blank" rel="noopener" data-umami-event="Produit : Sweat col polo">
-        <span class="prod-img"><img src="assets/produits/p13.webp" alt="Sweat col polo" width="480" height="600" loading="lazy"><span class="sold">✓ Vendu sur Vinted</span></span>
+        <span class="prod-img"><img src="assets/produits/p13.webp" alt="Sweat col polo : capture de la vente sur Vinted" width="480" height="800" loading="lazy"></span>
         <span class="prod-body">
           <b>Sweat col polo</b>
           <span class="prices"><span class="buy"><i>Acheté</i>15 €</span><span class="sell"><i>Revendu</i>40 €</span></span>
@@ -212,7 +211,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mon
         </span>
       </a>
       <a class="prod" style="--i:14" href="https://boonbuy.cc/lUTzRzJN" target="_blank" rel="noopener" data-umami-event="Produit : Hoodie zippé California">
-        <span class="prod-img"><img src="assets/produits/p14.webp" alt="Hoodie zippé California" width="480" height="600" loading="lazy"><span class="sold">✓ Vendu sur Vinted</span></span>
+        <span class="prod-img"><img src="assets/produits/p14.webp" alt="Hoodie zippé California : capture de la vente sur Vinted" width="480" height="800" loading="lazy"></span>
         <span class="prod-body">
           <b>Hoodie zippé California</b>
           <span class="prices"><span class="buy"><i>Acheté</i>6 €</span><span class="sell"><i>Revendu</i>40 €</span></span>
@@ -220,7 +219,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mon
         </span>
       </a>
       <a class="prod" style="--i:15" href="https://boonbuy.cc/We2JoYxy" target="_blank" rel="noopener" data-umami-event="Produit : Ceinture boucle chromée">
-        <span class="prod-img"><img src="assets/produits/p15.webp" alt="Ceinture boucle chromée" width="480" height="600" loading="lazy"><span class="sold">✓ Vendu sur Vinted</span></span>
+        <span class="prod-img"><img src="assets/produits/p15.webp" alt="Ceinture boucle chromée : capture de la vente sur Vinted" width="480" height="800" loading="lazy"></span>
         <span class="prod-body">
           <b>Ceinture boucle chromée</b>
           <span class="prices"><span class="buy"><i>Acheté</i>1 €</span><span class="sell"><i>Revendu</i>9 €</span></span>
