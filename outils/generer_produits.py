@@ -38,48 +38,73 @@ page=f'''<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0c0a08">
-<meta name="description" content="Les produits que j'achète en Chine via Boonbuy et revends sur Vinted, avec les liens des fournisseurs.">
+<meta name="description" content="Les produits que j'achète en Chine et revends sur Vinted, avec la preuve de chaque vente et le lien du fournisseur.">
 <title>Clark — Mes produits</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
-/* Page produits HonneyClarck : même identité que le site, thème orange Boonbuy */
-:root{{--night:#0b0a0c;--card:rgba(22,20,24,.82);--line:#33291f;--fg:#f6efe6;--muted:#a69d93;--or:#ff8c00;--or2:#c25a00;
+/* Page produits HonneyClarck : même identité que le site, ambiance orange */
+:root{{--night:#0b0a0c;--card:rgba(22,20,24,.82);--line:#33291f;--fg:#f6efe6;--muted:#a69d93;--or:#ff8c00;--or2:#e8501a;
   --display:"Rubik",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;color-scheme:dark}}
 *{{box-sizing:border-box}}html,body{{margin:0}}img{{max-width:100%}}[hidden]{{display:none!important}}
 body{{background:var(--night);color:var(--fg);font-family:var(--display);font-size:15px;line-height:1.45;min-height:100%;overflow-x:hidden;
   padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-right,0px)) calc(48px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}}
 .sky{{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(70% 40% at 50% 100%,rgba(210,100,0,.22),transparent 70%),radial-gradient(50% 35% at 100% 10%,rgba(255,140,0,.10),transparent 70%),linear-gradient(180deg,#120e0b 0%,var(--night) 45%,#140d08 100%)}}
 .wrap{{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:24px}}
-.open-tip{{display:flex;align-items:center;gap:10px;margin:10px 0 0;padding:9px 12px;border-radius:12px;font-size:12.5px;line-height:1.35;background:rgba(22,20,24,.92);border:1px solid var(--or);box-shadow:0 0 0 3px rgba(255,140,0,.15)}}
+.open-tip{{position:relative;z-index:2;display:flex;align-items:center;gap:10px;margin:10px 0 0;padding:9px 12px;border-radius:12px;font-size:12.5px;line-height:1.35;background:rgba(22,20,24,.92);border:1px solid var(--or);box-shadow:0 0 0 3px rgba(255,140,0,.15)}}
 .open-tip b{{color:#fff;white-space:nowrap}}
-.ot-ico{{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:18px;font-weight:900;color:#fff;background:var(--or)}}
-.top{{display:flex;align-items:center;justify-content:space-between;gap:10px}}
-.back{{display:inline-flex;align-items:center;gap:8px;padding:9px 14px 9px 10px;border-radius:999px;text-decoration:none;color:#fff;font-weight:700;font-size:14px;background:var(--card);border:1px solid var(--line)}}
+.ot-ico{{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:18px;font-weight:900;color:#fff;background:linear-gradient(160deg,#ffa133,var(--or2))}}
+/* Bandeau photo + nom */
+.hero{{position:relative;margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)))}}
+.banner{{position:relative;height:300px;background:url(assets/banniere-produits.webp) center 45%/cover;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 50%,rgba(0,0,0,.7) 70%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 50%,rgba(0,0,0,.7) 70%,transparent 100%)}}
+@media (min-width:520px){{.banner{{height:340px;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 50%,rgba(0,0,0,.7) 70%,transparent 100%),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(180deg,#000 0%,#000 50%,rgba(0,0,0,.7) 70%,transparent 100%),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-composite:intersect}}}}
+.banner::after{{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,10,.25) 0%,transparent 30%,rgba(8,8,10,.4) 75%,rgba(8,8,10,.6) 100%)}}
+.hero-top{{position:absolute;top:14px;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px}}
+.back{{display:inline-flex;align-items:center;gap:8px;padding:8px 13px 8px 9px;border-radius:999px;text-decoration:none;color:#fff;font-weight:700;font-size:14px;background:rgba(8,8,10,.6);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18)}}
 .back svg{{width:18px;height:18px}}
-.collab{{font-family:var(--mono);font-size:9px;line-height:1.25;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:5px 8px;border-radius:8px;border:1px solid rgba(255,255,255,.22);background:rgba(8,8,10,.6)}}
-.head{{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}}
-.head small{{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#ffb366}}
-.head h1{{margin:0;font-weight:900;font-style:italic;text-transform:uppercase;font-size:clamp(30px,9vw,46px);line-height:.95;text-shadow:0 3px 0 #000,0 0 18px rgba(255,140,0,.5);text-wrap:balance}}
-.head h1::after{{content:"";display:block;height:3px;width:46%;margin:12px auto 0;border-radius:3px;background:linear-gradient(90deg,transparent,var(--or),transparent);box-shadow:0 0 12px var(--or)}}
-.head p{{margin:0;max-width:40ch;color:var(--muted);font-size:14px}}
+.collab{{font-family:var(--mono);font-size:9px;line-height:1.25;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:5px 8px;border-radius:8px;border:1px solid rgba(255,255,255,.22);background:rgba(8,8,10,.6);backdrop-filter:blur(6px)}}
+.id{{position:relative;z-index:1;margin-top:-118px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:0 16px}}
+.wordmark{{position:relative;margin:0;font-weight:900;font-style:italic;font-size:clamp(48px,15vw,68px);line-height:.9;letter-spacing:-.02em;text-transform:uppercase}}
+.wm{{position:relative;display:block;background:linear-gradient(180deg,#fff 0%,#ffe9d1 45%,#ffa64d 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #000) drop-shadow(0 0 18px rgba(255,140,0,.6))}}
+.wm-shadow{{position:absolute;inset:0;transform:translate(5px,5px);color:transparent;-webkit-text-stroke:1.5px var(--or);opacity:.85}}
+.id h1{{margin:6px 0 0;font-weight:900;font-style:italic;text-transform:uppercase;font-size:clamp(30px,9.5vw,50px);line-height:.95;text-shadow:0 3px 0 #000,0 0 18px rgba(255,140,0,.5);text-wrap:balance}}
+.id h1::after{{content:"";display:block;height:3px;width:46%;margin:12px auto 0;border-radius:3px;background:linear-gradient(90deg,transparent,var(--or),transparent);box-shadow:0 0 12px var(--or)}}
+.id p{{margin:4px 0 0;max-width:40ch;color:var(--muted);font-size:14px;text-wrap:balance}}
 h2{{font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin:0;color:#ffe0bf;display:flex;align-items:center;gap:10px}}
 h2::after{{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}}
 h2 i{{width:8px;height:8px;border:1.5px solid var(--or);transform:rotate(45deg);box-shadow:0 0 8px var(--or)}}
 section{{display:flex;flex-direction:column;gap:12px}}
-/* Bloc « comment commander » */
-.how{{position:relative;display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:18px;background:radial-gradient(110% 80% at 100% 0%,rgba(255,140,0,.2),transparent 60%),var(--card);border:1px solid rgba(255,140,0,.5)}}
-.tuto-btn{{display:flex;align-items:center;justify-content:center;gap:9px;padding:13px;border-radius:12px;text-decoration:none;color:#fff;font-weight:900;font-size:15px;
-  background:linear-gradient(120deg,#ff8c00,#e8501a);box-shadow:0 6px 18px rgba(255,120,0,.4);animation:ring 2.4s ease-out infinite}}
-@keyframes ring{{0%{{box-shadow:0 0 0 0 rgba(255,140,0,.5)}}70%,100%{{box-shadow:0 0 0 10px rgba(255,140,0,0)}}}}
-.tuto-btn svg{{width:16px;height:16px}}
-.steps{{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:8px}}
-.steps li{{counter-increment:s;display:flex;align-items:flex-start;gap:10px;font-size:13.5px;color:#e4dcd3}}
-.steps li::before{{content:counter(s);flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:11px;color:#fff;background:linear-gradient(160deg,#ffa133,#b85400)}}
-.steps b{{color:#fff}}
-.signup{{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;padding:10px 14px;border-radius:10px;background:#fff;color:#14070a;font-weight:900;font-size:14px;text-decoration:none}}
-.signup svg{{width:15px;height:15px}}
-.warn{{margin:0;font-size:12px;color:var(--muted)}}
+/* Grosse bulle tuto */
+.tuto{{position:relative;display:flex;align-items:stretch;min-height:190px;border-radius:22px;overflow:hidden;text-decoration:none;color:#16080b;
+  background:radial-gradient(60% 80% at 100% 100%,rgba(255,140,0,.28),transparent 70%),radial-gradient(rgba(232,80,26,.12) 1px,transparent 1.4px) 0 0/14px 14px,#fbf7f4;
+  border:1px solid #fff;box-shadow:0 0 0 6px rgba(255,140,0,.10),0 16px 34px rgba(0,0,0,.5);transition:transform .25s,box-shadow .25s}}
+.tuto:hover,.tuto:focus-visible{{transform:translateY(-3px);box-shadow:0 0 0 6px rgba(255,140,0,.18),0 0 30px rgba(255,140,0,.4);outline:none}}
+.tuto::after{{content:"";position:absolute;inset:7px;border-radius:16px;border:1px dashed rgba(232,80,26,.3);pointer-events:none}}
+.tuto-txt{{position:relative;z-index:1;flex:1;min-width:0;max-width:60%;padding:22px 0 22px 20px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px}}
+.tuto-txt small{{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#c25a00}}
+.tuto-txt b{{font-weight:900;font-style:italic;text-transform:uppercase;font-size:30px;line-height:.98;text-wrap:balance}}
+.tuto-txt b em{{font-style:inherit;color:var(--or2)}}
+.tuto-btn{{display:inline-flex;align-items:center;gap:8px;padding:11px 15px;border-radius:12px;color:#fff;font-weight:900;font-size:15px;background:linear-gradient(120deg,#ff8c00,var(--or2));box-shadow:0 6px 18px rgba(255,120,0,.45);animation:ring 2.4s ease-out infinite}}
+@keyframes ring{{0%{{box-shadow:0 0 0 0 rgba(255,140,0,.55)}}70%,100%{{box-shadow:0 0 0 11px rgba(255,140,0,0)}}}}
+.tuto-btn svg{{width:15px;height:15px}}
+.tuto-img{{position:absolute;right:0;bottom:0;height:96%;max-width:48%;object-fit:contain;object-position:bottom right;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25));animation:sway 4s ease-in-out infinite;transform-origin:bottom center}}
+@keyframes sway{{0%,100%{{transform:rotate(0) translateY(0)}}30%{{transform:rotate(-1.6deg) translateY(-3px)}}65%{{transform:rotate(1.2deg) translateY(-1px)}}}}
+@media (max-width:359px){{.tuto-txt b{{font-size:24px}}}}
+/* Rappel inscription -40 % */
+.deal{{position:relative;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;text-decoration:none;color:#fff;overflow:hidden;
+  background:radial-gradient(90% 70% at 85% 10%,#ffb04a 0%,transparent 60%),linear-gradient(160deg,#ff8c00,#c2280c);border:1px solid rgba(255,255,255,.2);box-shadow:0 14px 30px rgba(0,0,0,.45);transition:transform .25s}}
+.deal:hover,.deal:focus-visible{{transform:translateY(-2px);outline:none}}
+.deal-pct{{flex:none;display:grid;place-items:center;width:84px;height:84px;border-radius:16px;background:#fff6ec;color:#d84a10;font-weight:900;font-size:28px;letter-spacing:-.02em;transform:rotate(-4deg);box-shadow:0 8px 16px rgba(0,0,0,.25)}}
+.deal-txt{{display:flex;flex-direction:column;gap:4px;min-width:0}}
+.deal-txt small{{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:.9}}
+.deal-txt b{{font-size:17px;font-weight:900;line-height:1.2}}
+.deal-txt span{{font-size:13px;opacity:.92}}
+.deal-go{{display:inline-flex;align-items:center;gap:6px;margin-top:4px;align-self:flex-start;padding:8px 12px;border-radius:10px;background:#fff;color:#14070a;font-weight:900;font-size:13px}}
+.deal-go svg{{width:14px;height:14px}}
+.warn{{display:flex;gap:10px;align-items:flex-start;margin:0;padding:10px 12px;border-radius:12px;font-size:12.5px;color:#e4dcd3;background:rgba(255,140,0,.07);border:1px dashed rgba(255,140,0,.45)}}
+.warn i{{flex:none;font-style:normal}}
 /* Grille produits */
 .grid{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 @media (min-width:640px){{.grid{{grid-template-columns:repeat(3,minmax(0,1fr))}}}}
@@ -88,7 +113,7 @@ section{{display:flex;flex-direction:column;gap:12px}}
   transition:transform .25s,border-color .25s,box-shadow .25s;animation:rise .6s cubic-bezier(.16,.8,.2,1) calc(.05s * var(--i)) both}}
 @keyframes rise{{from{{opacity:0;transform:translateY(12px)}}to{{opacity:1;transform:none}}}}
 .prod:hover,.prod:focus-visible{{transform:translateY(-3px);border-color:rgba(255,140,0,.7);box-shadow:0 0 20px rgba(255,140,0,.25);outline:none}}
-.prod-img{{position:relative;display:block;aspect-ratio:480/887;background:#151b1b}}
+.prod-img{{display:block;aspect-ratio:480/800;background:#151b1b}}
 .prod-img img{{display:block;width:100%;height:100%;object-fit:contain;object-position:top center}}
 .prod-body{{display:flex;flex-direction:column;gap:6px;padding:10px 10px 12px}}
 .prod-body b{{font-size:14px;line-height:1.2}}
@@ -111,30 +136,41 @@ footer{{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mo
 <div class="sky" aria-hidden="true"></div>
 <div class="wrap">
   <p class="open-tip"><span class="ot-ico" aria-hidden="true">⋮</span><span>Les liens ne s'ouvrent pas ? Touche <b>⋮</b> en haut à droite, puis <b>« Ouvrir dans le navigateur »</b>.</span></p>
-  <nav class="top">
-    <a class="back" id="back" href="index.html?utm_content=honneyclarck" data-umami-event="Retour (produits)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6"/></svg>Retour</a>
-    <span class="collab">Collaboration<br>commerciale</span>
-  </nav>
 
-  <header class="head">
-    <small>HonneyClarck · Achat-revente</small>
-    <h1>Mes produits &amp; fournisseurs</h1>
-    <p>Ce que j'achète en Chine via Boonbuy et que je revends sur Vinted, avec la capture de chaque vente. Touche un produit pour ouvrir son fournisseur.</p>
+  <header class="hero">
+    <div class="banner" role="img" aria-label="Voiture de nuit devant un garage"></div>
+    <div class="hero-top">
+      <a class="back" id="back" href="index.html?utm_content=honneyclarck" data-umami-event="Retour (produits)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6"/></svg>Retour</a>
+      <span class="collab">Collaboration<br>commerciale</span>
+    </div>
+    <div class="id">
+      <div class="wordmark" aria-hidden="true"><span class="wm-shadow">Clark</span><span class="wm">Clark</span></div>
+      <h1>Mes produits &amp; fournisseurs</h1>
+      <p>Ce que j'achète en Chine et que je revends sur Vinted, avec la preuve de chaque vente. Touche un produit pour voir où je l'achète.</p>
+    </div>
   </header>
 
   <section>
-    <h2><i></i>Comment commander sur mes fournisseurs</h2>
-    <div class="how">
-      <a class="tuto-btn" href="{TUTO}" target="_blank" rel="noopener" data-umami-event="Tuto Boonbuy (produits)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Voir le tuto Boonbuy</a>
-      <ol class="steps">
-        <li><span><b>Inscris-toi</b> sur Boonbuy avec mon lien : coupon -40 %</span></li>
-        <li><span><b>Ouvre un produit</b> ci-dessous et ajoute-le au panier</span></li>
-        <li><span><b>Vérifie les photos</b> de contrôle qualité à l'entrepôt</span></li>
-        <li><span><b>Fais-toi livrer</b> en regroupant plusieurs articles (moins cher)</span></li>
-      </ol>
-      <a class="signup" href="{BOON}" target="_blank" rel="noopener" data-umami-event="Inscription Boonbuy (produits)">S'inscrire avec mon lien{ARROW}</a>
-      <p class="warn">Boonbuy n'est qu'un intermédiaire : vérifie toujours le vendeur et l'authenticité des articles avant d'acheter et de revendre.</p>
-    </div>
+    <a class="tuto" href="{TUTO}" target="_blank" rel="noopener" data-umami-event="Tuto (produits)">
+      <span class="tuto-txt">
+        <small>Commence par ça</small>
+        <b>Comment commander<em>&nbsp;?</em></b>
+        <span class="tuto-btn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Voir le tuto</span>
+      </span>
+      <img class="tuto-img" src="assets/sensei-tuto.webp" alt="" width="340" height="439">
+    </a>
+
+    <a class="deal" href="{BOON}" target="_blank" rel="noopener" data-umami-event="Inscription (produits)">
+      <span class="deal-pct">-40%</span>
+      <span class="deal-txt">
+        <small>N'oublie pas</small>
+        <b>Inscris-toi avec mon lien avant de commander</b>
+        <span>Tu gagnes un coupon -40 %, ça aide beaucoup.</span>
+        <span class="deal-go">M'inscrire{ARROW}</span>
+      </span>
+    </a>
+
+    <p class="warn"><i aria-hidden="true">⚠️</i><span>L'agent n'est qu'un intermédiaire : vérifie toujours le vendeur, les photos de contrôle et l'authenticité des articles avant d'acheter et de revendre.</span></p>
   </section>
 
   <section>
