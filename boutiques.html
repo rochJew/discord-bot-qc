@@ -212,13 +212,8 @@ footer{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mon
   if(v)document.querySelectorAll('[data-text-'+v+']').forEach(function(el){el.textContent=el.getAttribute('data-text-'+v)});
   if(v)document.querySelectorAll('[data-html-'+v+']').forEach(function(el){el.innerHTML=el.getAttribute('data-html-'+v)});
   document.querySelectorAll('[data-umami-event]').forEach(function(el){el.setAttribute('data-umami-event-variante',v||'normal')});
-  // Navigateurs intégrés (TikTok, Instagram, Facebook, Snapchat) : ils ignorent parfois les liens « nouvel onglet ».
-  // On y ouvre donc les liens dans le même onglet.
-  if(/musical_ly|Bytedance|TikTok|Instagram|FBAN|FBAV|Snapchat/i.test(navigator.userAgent)){
-    document.documentElement.classList.add('in-app');
-    document.querySelectorAll('a[target="_blank"]').forEach(function(a){a.removeAttribute('target')});
-  }
 })();
 </script>
+<script src="assets/ouvrir.js"></script>
 </body>
 </html>

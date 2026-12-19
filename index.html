@@ -471,7 +471,10 @@ html[data-variante="clarckirl"] .where:not([open]) summary, html[data-variante="
    - est suivi à part dans Umami : UTM « content », tag Umami et propriété « variante » sur chaque clic.
    Le choix est gardé pendant toute la visite (y compris page Boutiques et retour). */
 (function(){
-  var VARIANTES=['honneyclarck'];
+  // Ancien lien HonneyClarck -> page produits directement (paramètres conservés pour Umami)
+  try{if(new URLSearchParams(location.search).get('utm_content')==='honneyclarck'){location.replace('produits.html'+location.search);return}}catch(e){}
+  try{if(sessionStorage.getItem('variante')==='honneyclarck')sessionStorage.removeItem('variante')}catch(e){}
+  var VARIANTES=[];
   var v=null;
   try{
     var q=new URLSearchParams(location.search).get('utm_content');
@@ -533,26 +536,6 @@ html[data-variante="clarckirl"] .where:not([open]) summary, html[data-variante="
   </header>
 
 
-  <!-- Lien spécial du compte achat-revente HonneyClarck : ?utm_content=honneyclarck -->
-  <section class="rise d4" data-only="honneyclarck" style="margin-bottom:6px" hidden>
-    <div class="welcome">
-      <small>HonneyClarck · Achat-revente</small>
-      <b>Je revends sur Vinted ce que j'achète en Chine</b>
-      <details class="where" open>
-        <summary data-umami-event="Où j'achète (ouvert)"><span>🛒 Où j'achète mes produits ?</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <div class="where-body">
-          <p>Je commande en Chine avec l'agent <strong>Boonbuy</strong>, souvent bien moins cher qu'en France, puis je revends sur Vinted.</p>
-          <ol class="w-steps">
-            <li><span><b>J'achète</b> en Chine sur Boonbuy</span></li>
-            <li><span><b>Je reçois</b> mes colis en France</span></li>
-            <li><span><b>Je revends</b> sur Vinted</span></li>
-          </ol>
-          <a class="w-cta" href="https://m.boonbuy.com/pages/register/index?inviteCode=44O1KTNNK" target="_blank" rel="noopener" data-umami-event="Inscription Boonbuy (HonneyClarck)">Inscris-toi avec mon lien<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
-          <p class="where-note">Coupon <strong>-40 %</strong> offert quand tu t'inscris avec mon lien.<br>Boonbuy n'est qu'un intermédiaire : vérifie toujours l'authenticité du vendeur.</p>
-        </div>
-      </details>
-    </div>
-  </section>
 
 
 
@@ -574,17 +557,6 @@ html[data-variante="clarckirl"] .where:not([open]) summary, html[data-variante="
     </div>
   </section>
 
-  <section class="rise d5" data-only="honneyclarck" hidden>
-    <h2><i></i>Mes produits</h2>
-    <a class="guide" href="produits.html" data-umami-event="Page produits (HonneyClarck)">
-      <span class="guide-top">
-        <span class="guide-ico" aria-hidden="true">📦</span>
-        <span class="guide-txt"><b>Les produits de mes vidéos</b><small>Ce que j'achète en Chine et revends sur Vinted, avec les liens</small></span>
-      </span>
-      <span class="guide-chips"><span>15 produits</span><span>Achetés dès 1 €</span><span>Tuto Boonbuy</span></span>
-      <span class="guide-cta">Voir les produits<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
-    </a>
-  </section>
 
   <!-- Astuce recherche photo : désactivée (capture de l'interface LoveGoBuy) -->
   <section class="rise d5" data-only="" hidden>
@@ -685,13 +657,8 @@ html[data-variante="clarckirl"] .where:not([open]) summary, html[data-variante="
   if(v)document.querySelectorAll('[data-src-'+v+']').forEach(function(el){el.src=el.getAttribute('data-src-'+v)});
   if(v)document.querySelectorAll('[data-html-'+v+']').forEach(function(el){el.innerHTML=el.getAttribute('data-html-'+v)});
   document.querySelectorAll('[data-umami-event]').forEach(function(el){el.setAttribute('data-umami-event-variante',v||'normal')});
-  // Navigateurs intégrés (TikTok, Instagram, Facebook, Snapchat) : ils ignorent parfois les liens « nouvel onglet ».
-  // On y ouvre donc les liens dans le même onglet.
-  if(/musical_ly|Bytedance|TikTok|Instagram|FBAN|FBAV|Snapchat/i.test(navigator.userAgent)){
-    document.documentElement.classList.add('in-app');
-    document.querySelectorAll('a[target="_blank"]').forEach(function(a){a.removeAttribute('target')});
-  }
 })();
 </script>
+<script src="assets/ouvrir.js"></script>
 </body>
 </html>
