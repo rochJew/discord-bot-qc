@@ -24,7 +24,7 @@ P=[("Peluche canette","https://m.boonbuy.com/product/1/0000TZgIbxTINcUiCo_ldT11j
 ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>'
 cards=[]
 for i,(n,u,a,v,note) in enumerate(P,1):
-    cards.append(f'''      <a class="prod" style="--i:{i}" href="/go/p{i:02d}" target="_blank" rel="noopener" data-umami-event="Produit : {E(n)}">
+    cards.append(f'''      <a class="prod" style="--i:{i}" href="/go/p{i:02d}" data-dest="{u}" target="_blank" rel="noopener" data-umami-event="Produit : {E(n)}">
         <span class="prod-img"><img src="assets/produits/p{i:02d}.webp" alt="{E(n)} : capture de la vente sur Vinted" width="480" height="800" loading="{'eager' if i<=4 else 'lazy'}"></span>
         <span class="prod-body">
           <b>{E(n)}</b>{f'<small>{E(note)}</small>' if note else ''}
@@ -159,7 +159,7 @@ footer{{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mo
       <img class="tuto-img" src="assets/sensei-tuto.webp" alt="" width="340" height="439">
     </a>
 
-    <a class="deal" href="/go/inscription" target="_blank" rel="noopener" data-umami-event="Inscription (produits)">
+    <a class="deal" href="/go/inscription" data-dest="{BOON}" target="_blank" rel="noopener" data-umami-event="Inscription (produits)">
       <span class="deal-pct">-40%</span>
       <span class="deal-txt">
         <small>N'oublie pas</small>
@@ -182,7 +182,7 @@ footer{{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mo
 
   <footer>© 2026 Clark</footer>
 </div>
-<script src="assets/ouvrir.js?v=3"></script>
+<script src="assets/ouvrir.js?v=4"></script>
 </body>
 </html>
 '''

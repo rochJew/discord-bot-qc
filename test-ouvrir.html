@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Test ouverture des liens</title>
+<style>
+:root{color-scheme:dark}
+body{margin:0;padding:16px;background:#0b0a0c;color:#f6efe6;font-family:system-ui,sans-serif;font-size:15px;line-height:1.4}
+h1{font-size:20px;margin:0 0 6px}
+p{margin:6px 0;color:#cfc6bd;font-size:13.5px}
+.ua{font-size:11px;color:#8d857c;word-break:break-all;margin:8px 0 16px;padding:8px;border-radius:8px;background:#141218}
+button{display:flex;gap:12px;align-items:center;width:100%;margin:10px 0;padding:14px;border:1px solid #33291f;border-radius:14px;background:#141218;color:#fff;font:inherit;text-align:left;cursor:pointer}
+button b{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:18px;background:linear-gradient(160deg,#ff8c2e,#e8231f)}
+button small{display:block;color:#a69d93;font-size:12px}
+</style>
+</head>
+<body>
+<h1>Test : sortir de TikTok</h1>
+<p>Touche chaque bouton l'un après l'autre (reviens sur cette page entre chaque essai). Note la <b>lettre</b> des boutons qui ouvrent Boonbuy <b>hors de TikTok</b> (dans Chrome, Safari ou un autre navigateur).</p>
+<div class="ua" id="ua"></div>
+
+<button data-m="A"><b>A</b><span>Chrome (intent + Chrome)<small>Android</small></span></button>
+<button data-m="B"><b>B</b><span>Navigateur par défaut (intent)<small>Android</small></span></button>
+<button data-m="C"><b>C</b><span>Lien « googlechrome:// »<small>Android et iPhone avec Chrome</small></span></button>
+<button data-m="D"><b>D</b><span>Samsung Internet<small>Android Samsung</small></span></button>
+<button data-m="E"><b>E</b><span>Nouvelle fenêtre (window.open)<small>Tous</small></span></button>
+<button data-m="F"><b>F</b><span>Safari (x-safari-https)<small>iPhone</small></span></button>
+<button data-m="G"><b>G</b><span>Lien normal (pour comparer)<small>Tous</small></span></button>
+
+<script>
+var URL_DEST='https://m.boonbuy.com/pages/register/index?inviteCode=44O1KTNNK';
+var sans=URL_DEST.replace(/^https?:\/\//,'');
+document.getElementById('ua').textContent=navigator.userAgent;
+var M={
+  A:function(){location.href='intent://'+sans+'#Intent;scheme=https;package=com.android.chrome;end'},
+  B:function(){location.href='intent://'+sans+'#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end'},
+  C:function(){location.href='googlechrome://navigate?url='+encodeURIComponent(URL_DEST)},
+  D:function(){location.href='samsunginternet://open?url='+URL_DEST},
+  E:function(){window.open(URL_DEST,'_blank')},
+  F:function(){location.href='x-safari-'+URL_DEST},
+  G:function(){location.href=URL_DEST}
+};
+document.querySelectorAll('button[data-m]').forEach(function(b){b.addEventListener('click',function(){
+  var m=b.getAttribute('data-m');try{window.umami&&umami.track('Test ouverture '+m)}catch(e){}M[m]();
+})});
+</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="0dbabc26-fbaa-4648-9d36-1cbf47fa7976" data-tag="test-ouvrir"></script>
+</body>
+</html>
