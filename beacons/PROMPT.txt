@@ -1,0 +1,76 @@
+Salut ! Je veux que tu modifies ma page Beacons (https://beacons.ai/honneywatch) directement dans mon navigateur Chrome.
+Je suis déjà connecté à Beacons. Les images sont dans le dossier « kit-beacons/images » de mes Téléchargements.
+
+RÈGLES
+- Ne supprime ni ne modifie aucun bloc existant sans me demander d'abord.
+- Ajoute les nouveaux blocs TOUT EN HAUT de la page, dans l'ordre ci-dessous.
+- Copie les titres et les liens EXACTEMENT comme écrits (les liens contiennent mon code d'invitation 44O1KTNNK, il ne doit pas changer).
+- Quand tu as fini, montre-moi un aperçu de la page sur téléphone.
+
+1) BOUTON COUPONS (le plus important, en premier, mis en avant / « featured » si possible)
+- Type : Lien avec image
+- Image : 00a-coupon.jpg
+- Titre : 🎁 -40 % : inscris-toi avec mon lien
+- Lien : https://boonbuy.com/register?inviteCode=44O1KTNNK
+
+2) TUTO (juste en dessous, mis en avant aussi si possible)
+- Type : Lien avec image
+- Image : 00b-tuto.jpg
+- Titre : ▶️ Tuto : comment commander
+- Lien : https://vm.tiktok.com/ZGd47oqVL/
+
+3) MES PRODUITS
+- Ajoute un titre de section : Mes produits vendus (acheté → revendu)
+- Puis ces 15 liens, chacun avec son image, dans cet ordre :
+    1. Image : 01-montre-japan-style.jpg
+       Titre : Montre Japan Style · acheté 5 € → revendu 59,99 €
+       Lien : https://boonbuy.com/product/0/931343883191?inviteCode=44O1KTNNK
+    2. Image : 02-chapka-a-lunettes.jpg
+       Titre : Chapka à lunettes · acheté 4 € → revendu 41 €
+       Lien : https://boonbuy.com/product/0/982360180764?inviteCode=44O1KTNNK
+    3. Image : 03-sweat-col-polo.jpg
+       Titre : Sweat col polo · acheté 15 € → revendu 40 €
+       Lien : https://boonbuy.com/product/0/1079658677353?inviteCode=44O1KTNNK
+    4. Image : 04-hoodie-zippe-california.jpg
+       Titre : Hoodie zippé California · acheté 6 € → revendu 40 €
+       Lien : https://boonbuy.com/product/0/1092759675939?inviteCode=44O1KTNNK
+    5. Image : 05-tapis-chat.jpg
+       Titre : Tapis chat · acheté 1 € → revendu 29 €
+       Lien : https://boonbuy.com/product/0/1068009054839?inviteCode=44O1KTNNK
+    6. Image : 06-veste-zippee-reversible.jpg
+       Titre : Veste zippée réversible · acheté 8 € → revendu 27 €
+       Lien : https://boonbuy.com/product/0/976871335998?inviteCode=44O1KTNNK
+    7. Image : 07-tapis-de-souris-xxl-manga.jpg
+       Titre : Tapis de souris XXL manga · acheté 1 € → revendu 22,50 €
+       Lien : https://boonbuy.com/product/0/974297223532?inviteCode=44O1KTNNK
+    8. Image : 08-peluche-canette.jpg
+       Titre : Peluche canette · acheté 2 € → revendu 16 à 22 €
+       Lien : https://boonbuy.com/product/1/0000TZgIbxTINcUiCo_ldT11jZM7PUhiAudQm8boORnFCeQ?inviteCode=44O1KTNNK
+    9. Image : 09-montre-squelette-rouge.jpg
+       Titre : Montre squelette rouge · acheté 5 € → revendu 20 €
+       Lien : https://boonbuy.com/product/0/976649825051?inviteCode=44O1KTNNK
+   10. Image : 10-tapis-billet.jpg
+       Titre : Tapis billet · acheté 1 € → revendu 18 €
+       Lien : https://boonbuy.com/product/0/1054922827037?inviteCode=44O1KTNNK
+   11. Image : 11-tapis-vinyle.jpg
+       Titre : Tapis vinyle · acheté 2 € → revendu 17 €
+       Lien : https://boonbuy.com/product/0/1058185188862?inviteCode=44O1KTNNK
+   12. Image : 12-tapis-de-bureau-japonais.jpg
+       Titre : Tapis de bureau japonais · acheté 1 € → revendu 15 €
+       Lien : https://boonbuy.com/product/0/1016957681993?inviteCode=44O1KTNNK
+   13. Image : 13-montre-style-casio.jpg
+       Titre : Montre style Casio · acheté 1 € → revendu 10,99 €
+       Lien : https://boonbuy.com/product/0/860363172329?inviteCode=44O1KTNNK
+   14. Image : 14-ceinture-la-cene.jpg
+       Titre : Ceinture « La Cène » · acheté 1 € → revendu 10 €
+       Lien : https://boonbuy.com/product/0/1060784004184?inviteCode=44O1KTNNK
+   15. Image : 15-ceinture-boucle-chromee.jpg
+       Titre : Ceinture boucle chromée · acheté 1 € → revendu 9 €
+       Lien : https://boonbuy.com/product/0/1043520969946?inviteCode=44O1KTNNK
+
+4) STYLE DE LA PAGE (si Beacons le permet)
+- Image de couverture / bannière : 00-banniere.jpg
+- Fond sombre (#0b0a0c), boutons orange (#ff8c00) avec texte blanc, coins arrondis
+- Bio : J'achète en Chine 🇨🇳 et je revends sur Vinted · -40 % avec mon lien 👇
+
+Si un réglage n'existe pas dans Beacons, passe-le et dis-le-moi à la fin.
