@@ -6,21 +6,21 @@ E=html.escape
 TUTO='https://vm.tiktok.com/ZGd47oqVL/'
 BOON='https://m.boonbuy.com/pages/register/index?inviteCode=44O1KTNNK'
 # (nom, lien fournisseur Boonbuy, prix d'achat, prix de revente Vinted, note)
-P=[("Peluche canette","https://boonbuy.cc/gXW5nOcd","2 €","16 à 22 €","Vendue 3 fois"),
- ("Montre squelette rouge","https://boonbuy.cc/UnxWnQ78","5 €","20 €",""),
- ("Tapis chat","https://boonbuy.cc/Dz1Jq7xS","1 €","29 €",""),
- ("Montre style Casio","https://boonbuy.cc/OFbr9EeY","1 €","10,99 €",""),
- ("Tapis vinyle","https://boonbuy.cc/6TXhVUyW","2 €","17 €",""),
- ("Tapis de bureau japonais","https://boonbuy.cc/rSuRVUot","1 €","15 €",""),
- ("Tapis billet","https://boonbuy.cc/hsN2ZuPN","1 €","18 €",""),
- ("Chapka à lunettes","https://boonbuy.cc/0STU6I5H","4 €","41 €",""),
- ("Montre Japan Style","https://boonbuy.cc/NgFRj7ii","5 €","59,99 €",""),
- ("Tapis de souris XXL manga","https://boonbuy.cc/TP3hV4Wl","1 €","22,50 €",""),
- ("Ceinture « La Cène »","https://boonbuy.cc/YC8BZdM2","1 €","10 €",""),
- ("Veste zippée réversible","https://boonbuy.cc/6AsSoQm3","8 €","27 €",""),
- ("Sweat col polo","https://boonbuy.cc/2ZeogplC","15 €","40 €",""),
- ("Hoodie zippé California","https://boonbuy.cc/lUTzRzJN","6 €","40 €",""),
- ("Ceinture boucle chromée","https://boonbuy.cc/We2JoYxy","1 €","9 €","")]
+P=[("Peluche canette","https://m.boonbuy.com/product/1/0000TZgIbxTINcUiCo_ldT11jZM7PUhiAudQm8boORnFCeQ?inviteCode=44O1KTNNK","2 €","16 à 22 €","Vendue 3 fois"),
+ ("Montre squelette rouge","https://m.boonbuy.com/product/0/976649825051?inviteCode=44O1KTNNK","5 €","20 €",""),
+ ("Tapis chat","https://m.boonbuy.com/product/0/1068009054839?inviteCode=44O1KTNNK","1 €","29 €",""),
+ ("Montre style Casio","https://m.boonbuy.com/product/0/860363172329?inviteCode=44O1KTNNK","1 €","10,99 €",""),
+ ("Tapis vinyle","https://m.boonbuy.com/product/0/1058185188862?inviteCode=44O1KTNNK","2 €","17 €",""),
+ ("Tapis de bureau japonais","https://m.boonbuy.com/product/0/1016957681993?inviteCode=44O1KTNNK","1 €","15 €",""),
+ ("Tapis billet","https://m.boonbuy.com/product/0/1054922827037?inviteCode=44O1KTNNK","1 €","18 €",""),
+ ("Chapka à lunettes","https://m.boonbuy.com/product/0/982360180764?inviteCode=44O1KTNNK","4 €","41 €",""),
+ ("Montre Japan Style","https://m.boonbuy.com/product/0/931343883191?inviteCode=44O1KTNNK","5 €","59,99 €",""),
+ ("Tapis de souris XXL manga","https://m.boonbuy.com/product/0/974297223532?inviteCode=44O1KTNNK","1 €","22,50 €",""),
+ ("Ceinture « La Cène »","https://m.boonbuy.com/product/0/1060784004184?inviteCode=44O1KTNNK","1 €","10 €",""),
+ ("Veste zippée réversible","https://m.boonbuy.com/product/0/976871335998?inviteCode=44O1KTNNK","8 €","27 €",""),
+ ("Sweat col polo","https://m.boonbuy.com/product/0/1079658677353?inviteCode=44O1KTNNK","15 €","40 €",""),
+ ("Hoodie zippé California","https://m.boonbuy.com/product/0/1092759675939?inviteCode=44O1KTNNK","6 €","40 €",""),
+ ("Ceinture boucle chromée","https://m.boonbuy.com/product/0/1043520969946?inviteCode=44O1KTNNK","1 €","9 €","")]
 ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>'
 cards=[]
 for i,(n,u,a,v,note) in enumerate(P,1):
@@ -182,7 +182,7 @@ footer{{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mo
 
   <footer>© 2026 Clark</footer>
 </div>
-<script src="assets/ouvrir.js"></script>
+<script src="assets/ouvrir.js?v=3"></script>
 </body>
 </html>
 '''
