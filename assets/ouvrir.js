@@ -1,8 +1,9 @@
 /* Liens dans les navigateurs intégrés (TikTok, Instagram, Facebook, Snapchat).
    - Liens normaux : ouverts dans la même page (ces navigateurs ignorent parfois les « nouvel onglet »).
    - TikTok bloque le site de Boonbuy (« TikTok ne peut pas ouvrir cette page directement »).
-     Les liens marqués data-dest="…" (Boonbuy) ouvrent donc, dans TikTok, une fenêtre d'aide :
-     bouton « Ouvrir dans Chrome » (Android), « Copier le lien », et les étapes ⋯ → Ouvrir dans le navigateur. */
+     Les liens marqués data-dest="…" (Boonbuy), dans TikTok :
+     - Android : ouverture automatique dans Chrome (lien intent, méthode A validée sur téléphone) ;
+     - partout : fenêtre d'aide en secours (bouton Chrome, « Copier le lien », étapes ⋯ → Ouvrir dans le navigateur). */
 (function(){
   var ua=navigator.userAgent;
   if(!/musical_ly|Bytedance|TikTok|Instagram|FBAN|FBAV|Snapchat/i.test(ua))return;
@@ -47,8 +48,8 @@
     back.innerHTML='<div class="oo-sheet" role="dialog" aria-modal="true" aria-labelledby="oo-t">'+
       '<button class="oo-x" type="button" aria-label="Fermer">×</button>'+
       '<div class="oo-ico" aria-hidden="true">🔓</div>'+
-      '<b class="oo-t" id="oo-t">Ouvre ce lien dans ton navigateur</b>'+
-      '<p>TikTok bloque ce site. Ouvre-le dans ton navigateur pour profiter du coupon <b>-40 %</b>.</p>'+
+      (android?'<b class="oo-t" id="oo-t">Ouverture dans Chrome…</b><p>Si Chrome ne s\'ouvre pas, utilise une des solutions ci-dessous pour profiter du coupon <b>-40 %</b>.</p>'
+              :'<b class="oo-t" id="oo-t">Ouvre ce lien dans ton navigateur</b><p>TikTok bloque ce site. Ouvre-le dans ton navigateur pour profiter du coupon <b>-40 %</b>.</p>')+
       (android?'<button class="oo-btn oo-main oo-chrome" type="button">Ouvrir dans Chrome</button><div class="oo-or">ou</div>':'')+
       '<ol class="oo-steps"><li><span>Touche <b>⋯</b> en haut à droite</span></li><li><span>Choisis <b>« Ouvrir dans le navigateur »</b></span></li><li><span>Retouche le lien sur mon site</span></li></ol>'+
       '<div class="oo-or">ou</div>'+
@@ -58,10 +59,7 @@
     document.body.appendChild(back);
     back.addEventListener('click',function(e){if(e.target===back||e.target.closest('.oo-x'))back.hidden=true});
     var bc=back.querySelector('.oo-chrome');
-    if(bc)bc.addEventListener('click',function(){
-      suivre('TikTok : ouvrir dans Chrome');
-      location.href='intent://'+lien.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end';
-    });
+    if(bc)bc.addEventListener('click',function(){suivre('TikTok : ouvrir dans Chrome (bouton)');chrome()});
     var cp=back.querySelector('.oo-copy');
     cp.addEventListener('click',function(){
       suivre('TikTok : copier le lien');
@@ -78,5 +76,7 @@
     back.querySelector('.oo-url').textContent=lien;
     back.hidden=false;
     suivre('TikTok : fenêtre lien bloqué');
+    if(android){suivre('TikTok : ouverture auto Chrome');setTimeout(chrome,60)}
   },false);
+  function chrome(){location.href='intent://'+lien.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end'}
 })();
