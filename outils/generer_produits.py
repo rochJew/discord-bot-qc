@@ -182,7 +182,7 @@ footer{{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mo
 
   <footer>© 2026 Clark</footer>
 </div>
-<script src="assets/ouvrir.js?v=5"></script>
+<script src="assets/ouvrir.js?v=6"></script>
 </body>
 </html>
 '''
