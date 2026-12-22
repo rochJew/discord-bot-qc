@@ -4,27 +4,27 @@
 import html
 E=html.escape
 TUTO='https://vm.tiktok.com/ZGd47oqVL/'
-BOON='https://m.boonbuy.com/pages/register/index?inviteCode=44O1KTNNK'
+BOON='https://boonbuy.com/register?inviteCode=44O1KTNNK'  # même format que le lien Beacons (passe dans TikTok)
 # (nom, lien fournisseur Boonbuy, prix d'achat, prix de revente Vinted, note)
-P=[("Peluche canette","https://m.boonbuy.com/product/1/0000TZgIbxTINcUiCo_ldT11jZM7PUhiAudQm8boORnFCeQ?inviteCode=44O1KTNNK","2 €","16 à 22 €","Vendue 3 fois"),
- ("Montre squelette rouge","https://m.boonbuy.com/product/0/976649825051?inviteCode=44O1KTNNK","5 €","20 €",""),
- ("Tapis chat","https://m.boonbuy.com/product/0/1068009054839?inviteCode=44O1KTNNK","1 €","29 €",""),
- ("Montre style Casio","https://m.boonbuy.com/product/0/860363172329?inviteCode=44O1KTNNK","1 €","10,99 €",""),
- ("Tapis vinyle","https://m.boonbuy.com/product/0/1058185188862?inviteCode=44O1KTNNK","2 €","17 €",""),
- ("Tapis de bureau japonais","https://m.boonbuy.com/product/0/1016957681993?inviteCode=44O1KTNNK","1 €","15 €",""),
- ("Tapis billet","https://m.boonbuy.com/product/0/1054922827037?inviteCode=44O1KTNNK","1 €","18 €",""),
- ("Chapka à lunettes","https://m.boonbuy.com/product/0/982360180764?inviteCode=44O1KTNNK","4 €","41 €",""),
- ("Montre Japan Style","https://m.boonbuy.com/product/0/931343883191?inviteCode=44O1KTNNK","5 €","59,99 €",""),
- ("Tapis de souris XXL manga","https://m.boonbuy.com/product/0/974297223532?inviteCode=44O1KTNNK","1 €","22,50 €",""),
- ("Ceinture « La Cène »","https://m.boonbuy.com/product/0/1060784004184?inviteCode=44O1KTNNK","1 €","10 €",""),
- ("Veste zippée réversible","https://m.boonbuy.com/product/0/976871335998?inviteCode=44O1KTNNK","8 €","27 €",""),
- ("Sweat col polo","https://m.boonbuy.com/product/0/1079658677353?inviteCode=44O1KTNNK","15 €","40 €",""),
- ("Hoodie zippé California","https://m.boonbuy.com/product/0/1092759675939?inviteCode=44O1KTNNK","6 €","40 €",""),
- ("Ceinture boucle chromée","https://m.boonbuy.com/product/0/1043520969946?inviteCode=44O1KTNNK","1 €","9 €","")]
+P=[("Peluche canette","https://boonbuy.com/product/1/0000TZgIbxTINcUiCo_ldT11jZM7PUhiAudQm8boORnFCeQ?inviteCode=44O1KTNNK","2 €","16 à 22 €","Vendue 3 fois"),
+ ("Montre squelette rouge","https://boonbuy.com/product/0/976649825051?inviteCode=44O1KTNNK","5 €","20 €",""),
+ ("Tapis chat","https://boonbuy.com/product/0/1068009054839?inviteCode=44O1KTNNK","1 €","29 €",""),
+ ("Montre style Casio","https://boonbuy.com/product/0/860363172329?inviteCode=44O1KTNNK","1 €","10,99 €",""),
+ ("Tapis vinyle","https://boonbuy.com/product/0/1058185188862?inviteCode=44O1KTNNK","2 €","17 €",""),
+ ("Tapis de bureau japonais","https://boonbuy.com/product/0/1016957681993?inviteCode=44O1KTNNK","1 €","15 €",""),
+ ("Tapis billet","https://boonbuy.com/product/0/1054922827037?inviteCode=44O1KTNNK","1 €","18 €",""),
+ ("Chapka à lunettes","https://boonbuy.com/product/0/982360180764?inviteCode=44O1KTNNK","4 €","41 €",""),
+ ("Montre Japan Style","https://boonbuy.com/product/0/931343883191?inviteCode=44O1KTNNK","5 €","59,99 €",""),
+ ("Tapis de souris XXL manga","https://boonbuy.com/product/0/974297223532?inviteCode=44O1KTNNK","1 €","22,50 €",""),
+ ("Ceinture « La Cène »","https://boonbuy.com/product/0/1060784004184?inviteCode=44O1KTNNK","1 €","10 €",""),
+ ("Veste zippée réversible","https://boonbuy.com/product/0/976871335998?inviteCode=44O1KTNNK","8 €","27 €",""),
+ ("Sweat col polo","https://boonbuy.com/product/0/1079658677353?inviteCode=44O1KTNNK","15 €","40 €",""),
+ ("Hoodie zippé California","https://boonbuy.com/product/0/1092759675939?inviteCode=44O1KTNNK","6 €","40 €",""),
+ ("Ceinture boucle chromée","https://boonbuy.com/product/0/1043520969946?inviteCode=44O1KTNNK","1 €","9 €","")]
 ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>'
 cards=[]
 for i,(n,u,a,v,note) in enumerate(P,1):
-    cards.append(f'''      <a class="prod" style="--i:{i}" href="/go/p{i:02d}" data-dest="{u}" target="_blank" rel="noopener" data-umami-event="Produit : {E(n)}">
+    cards.append(f'''      <a class="prod" style="--i:{i}" href="{u}" target="_blank" rel="noopener" data-umami-event="Produit : {E(n)}">
         <span class="prod-img"><img src="assets/produits/p{i:02d}.webp" alt="{E(n)} : capture de la vente sur Vinted" width="480" height="800" loading="{'eager' if i<=4 else 'lazy'}"></span>
         <span class="prod-body">
           <b>{E(n)}</b>{f'<small>{E(note)}</small>' if note else ''}
@@ -159,7 +159,7 @@ footer{{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mo
       <img class="tuto-img" src="assets/sensei-tuto.webp" alt="" width="340" height="439">
     </a>
 
-    <a class="deal" href="/go/inscription" data-dest="{BOON}" target="_blank" rel="noopener" data-umami-event="Inscription (produits)">
+    <a class="deal" href="{BOON}" target="_blank" rel="noopener" data-umami-event="Inscription (produits)">
       <span class="deal-pct">-40%</span>
       <span class="deal-txt">
         <small>N'oublie pas</small>
