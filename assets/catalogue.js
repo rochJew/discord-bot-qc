@@ -8,7 +8,7 @@
   function carte(a){
     var prix=a.prix?esc(a.prix)+' €':'';
     return '<div class="cat-card"><a class="cat-main" href="'+esc(a.lien)+'" target="_blank" rel="noopener" data-umami-event="Catalogue : '+esc(a.nom)+'">'+
-      '<span class="cat-img">'+(a.img?'<img src="'+esc(a.img)+'" alt="'+esc(a.nom)+'" loading="lazy" width="480" height="600">':'')+(prix?'<span class="cat-price">'+prix+'</span>':'')+'</span>'+
+      '<span class="cat-img">'+(a.img?'<img decoding="async" src="'+esc(a.img)+'" alt="'+esc(a.nom)+'" loading="lazy" width="480" height="600">':'')+(prix?'<span class="cat-price">'+prix+'</span>':'')+'</span>'+
       '<span class="cat-body"><b>'+esc(a.nom)+'</b><span class="cat-go">Voir sur Boonbuy →</span></span></a>'+
       (a.tiktok?'<a class="cat-tt" href="'+esc(a.tiktok)+'" target="_blank" rel="noopener" data-umami-event="Catalogue vidéo : '+esc(a.nom)+'">▶ Voir la vidéo</a>':'')+'</div>';
   }

@@ -1,0 +1,8 @@
+# En-têtes Cloudflare Pages : le téléphone garde images, polices et scripts en mémoire
+# (les pages HTML et catalogue.json restent toujours à jour)
+/assets/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/assets/catalogue.json
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
