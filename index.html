@@ -398,6 +398,26 @@ html:not([data-variante]) .shops{background:radial-gradient(55% 55% at 50% 50%,r
 html:not([data-variante]) .shops-title small{color:#ff9a6a}
 html:not([data-variante]) .shops-title b{text-shadow:0 3px 0 #000,0 0 18px rgba(255,90,40,.55)}
 html:not([data-variante]) .shops:hover,html:not([data-variante]) .shops:focus-visible{box-shadow:0 0 28px rgba(255,90,40,.4);border-color:rgba(255,100,40,.6)}
+/* Catalogue intégré (refs + liens Boonbuy) */
+.cat-intro{margin:0;font-size:13.5px;color:var(--muted)}
+.cat-intro b{color:#fff}
+.cat-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cat-chips::-webkit-scrollbar{display:none}
+.cat-chip{flex:none;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.cat-chip[aria-selected="true"]{background:linear-gradient(120deg,#ff2e3e,#ff6a2a);border-color:transparent;color:#fff}
+.cat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cat-card{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.cat-card a.cat-main{display:flex;flex-direction:column;text-decoration:none;color:var(--fg)}
+.cat-img{position:relative;aspect-ratio:4/5;background:#fff}
+.cat-img img{display:block;width:100%;height:100%;object-fit:cover}
+.cat-price{position:absolute;left:8px;bottom:8px;padding:4px 9px;border-radius:999px;font-weight:900;font-size:13px;color:#fff;background:linear-gradient(120deg,#ff2e3e,#ff6a2a);box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.cat-body{display:flex;flex-direction:column;gap:6px;padding:9px 10px 10px}
+.cat-body b{font-size:13.5px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cat-go{font-size:12px;font-weight:700;color:#ff9a6a}
+.cat-tt{display:block;margin:0 10px 10px;padding:6px 8px;border-radius:8px;text-align:center;font-size:11.5px;font-weight:700;text-decoration:none;color:#fff;background:#111;border:1px solid #2a2a2a}
+.cat-more{align-self:center;padding:11px 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.cat-note{margin:0;font-size:11px;color:var(--muted);text-align:center;text-wrap:balance}
+@media (min-width:640px){.cat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 button.tuto{width:100%;padding:0;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button.tuto:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .tuto.is-soon .tuto-btn{background:#16080b}
@@ -579,6 +599,15 @@ html[data-variante="clarckirl"] .where:not([open]) summary, html[data-variante="
 
   <!-- Dernière vidéo YouTube : à remettre quand une vidéo sera dispo -->
 
+  <section class="rise d6" id="catalogue" data-hide="honneyclarck">
+    <h2><i></i>Catalogue</h2>
+    <p class="cat-intro">Mes refs à prix chinois. Touche un article pour l'ouvrir sur Boonbuy, avec <b>-40 %</b> grâce à mon lien.</p>
+    <div class="cat-chips" role="tablist" aria-label="Catégories"></div>
+    <div class="cat-grid" aria-live="polite"></div>
+    <button class="cat-more" type="button" hidden>Voir plus d'articles</button>
+    <p class="cat-note">Prix indicatifs, susceptibles de changer. Liens d'affiliation : une commission peut être perçue, sans surcoût pour toi.</p>
+  </section>
+
   <footer class="rise d6">© 2026 Clark</footer>
 </div>
 <script>
@@ -617,6 +646,34 @@ html[data-variante="clarckirl"] .where:not([open]) summary, html[data-variante="
   if(v)document.querySelectorAll('[data-src-'+v+']').forEach(function(el){el.src=el.getAttribute('data-src-'+v)});
   if(v)document.querySelectorAll('[data-html-'+v+']').forEach(function(el){el.innerHTML=el.getAttribute('data-html-'+v)});
   document.querySelectorAll('[data-umami-event]').forEach(function(el){el.setAttribute('data-umami-event-variante',v||'normal')});
+})();
+</script>
+<script>
+// Catalogue : chargé depuis assets/catalogue.json (généré par outils/generer_catalogue.py)
+(function(){
+  var sec=document.getElementById('catalogue');if(!sec)return;
+  var chips=sec.querySelector('.cat-chips'),grid=sec.querySelector('.cat-grid'),more=sec.querySelector('.cat-more');
+  var NOMS={'👕 Vetement':'👕 Vêtements','🧥 Veste':'🧥 Vestes','🪩 tenue soirée':'🪩 Tenues de soirée','⌚️ Accessoires':'⌚️ Accessoires','👟Chaussures':'👟 Chaussures'};
+  var tout=[],liste=[],vus=0,PAS=12;
+  function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function carte(a){
+    var prix=a.prix?esc(a.prix)+' €':'';
+    return '<div class="cat-card"><a class="cat-main" href="'+esc(a.lien)+'" target="_blank" rel="noopener" data-umami-event="Catalogue : '+esc(a.nom)+'">'+
+      '<span class="cat-img">'+(a.img?'<img src="'+esc(a.img)+'" alt="'+esc(a.nom)+'" loading="lazy" width="480" height="600">':'')+(prix?'<span class="cat-price">'+prix+'</span>':'')+'</span>'+
+      '<span class="cat-body"><b>'+esc(a.nom)+'</b><span class="cat-go">Voir sur Boonbuy →</span></span></a>'+
+      (a.tiktok?'<a class="cat-tt" href="'+esc(a.tiktok)+'" target="_blank" rel="noopener" data-umami-event="Catalogue vidéo : '+esc(a.nom)+'">▶ Voir la vidéo</a>':'')+'</div>';
+  }
+  function afficher(){var html='';var fin=Math.min(liste.length,vus+PAS);for(var i=vus;i<fin;i++)html+=carte(liste[i]);grid.insertAdjacentHTML('beforeend',html);vus=fin;more.hidden=vus>=liste.length}
+  function filtrer(cat){liste=cat?tout.filter(function(a){return a.cat===cat}):tout;grid.innerHTML='';vus=0;afficher();
+    chips.querySelectorAll('.cat-chip').forEach(function(c){c.setAttribute('aria-selected',String((c.getAttribute('data-cat')||'')===(cat||'')))})}
+  more.addEventListener('click',afficher);
+  fetch('assets/catalogue.json').then(function(r){return r.json()}).then(function(d){
+    tout=d;var cats=[];d.forEach(function(a){if(a.cat&&cats.indexOf(a.cat)<0)cats.push(a.cat)});
+    chips.innerHTML='<button class="cat-chip" type="button" role="tab" data-cat="">Tout ('+d.length+')</button>'+cats.map(function(c){
+      var n=d.filter(function(a){return a.cat===c}).length;return '<button class="cat-chip" type="button" role="tab" data-cat="'+esc(c)+'">'+esc(NOMS[c]||c)+' ('+n+')</button>'}).join('');
+    chips.addEventListener('click',function(e){var b=e.target.closest('.cat-chip');if(b)filtrer(b.getAttribute('data-cat')||'')});
+    filtrer('');
+  }).catch(function(){sec.hidden=true});
 })();
 </script>
 <script src="assets/ouvrir.js?v=6"></script>
