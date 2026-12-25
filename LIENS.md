@@ -10,6 +10,7 @@ Tous affichent la page principale, sauf HonneyClarck (page produits).
 | Clarck 2 — YouTube | https://clarck-in-china.com/?utm_source=youtube&utm_medium=bio&utm_content=youtube-clarck2 | `youtube-clarck2` |
 | Sensei — TikTok | https://clarck-in-china.com/?utm_source=tiktok&utm_medium=bio&utm_content=sensei-tiktok | `sensei-tiktok` |
 | Sensei — YouTube | https://clarck-in-china.com/?utm_source=youtube&utm_medium=bio&utm_content=sensei-youtube | `sensei-youtube` |
+| Catalogue seul — pour Beacons | https://clarck-in-china.com/catalogue?utm_source=beacons&utm_medium=bio&utm_content=beacons-catalogue | `beacons-catalogue` |
 | HonneyClarck (page produits) | https://clarck-in-china.com/produits.html?utm_source=tiktok&utm_medium=bio&utm_content=honneyclarck | `honneyclarck` |
 
 Ancien lien HonneyClarck encore valable (redirige vers la page produits) :

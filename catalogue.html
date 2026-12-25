@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080b12">
+<meta name="description" content="Le catalogue de Clark : vêtements et accessoires à prix chinois, avec les liens Boonbuy et le tuto pour commander.">
+<title>Clark — Catalogue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Page catalogue seule (lien pour Beacons) : même identité que la page principale */
+:root{--night:#080b12;--card:rgba(18,23,34,.78);--card-hi:rgba(26,33,48,.9);--line:#253046;--fg:#f3efe6;--muted:#9aa3b5;--red:#ff2e3e;
+  --display:"Rubik",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+body{background:var(--night);color:var(--fg);font-family:var(--display);font-size:15px;line-height:1.45;min-height:100%;overflow-x:hidden;
+  padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-right,0px)) calc(48px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.sky{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(70% 40% at 50% 100%,rgba(220,60,30,.22),transparent 70%),radial-gradient(45% 30% at 100% 15%,rgba(255,110,40,.10),transparent 70%),linear-gradient(180deg,#0b1020 0%,var(--night) 45%,#130d0c 100%)}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.open-tip{display:flex;align-items:center;gap:10px;margin:10px 0 0;padding:9px 12px;border-radius:12px;font-size:12.5px;line-height:1.35;background:rgba(18,23,34,.92);border:1px solid #f2541c;box-shadow:0 0 0 3px rgba(242,84,28,.14)}
+.open-tip b{color:#fff;white-space:nowrap}
+.ot-ico{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:18px;font-weight:900;color:#fff;background:linear-gradient(160deg,#ff7a2e,#e8231f)}
+.head{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:6px}
+.head a{color:inherit;text-decoration:none}
+.wm{font-weight:900;font-style:italic;font-size:40px;line-height:.9;text-transform:uppercase;letter-spacing:-.02em;background:linear-gradient(180deg,#fff 0%,#ffe3dc 45%,#ff7a52 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #000) drop-shadow(0 0 14px rgba(255,46,62,.5))}
+.head h1{margin:4px 0 0;font-weight:900;font-style:italic;text-transform:uppercase;font-size:clamp(34px,10vw,52px);line-height:.95;text-shadow:0 3px 0 #000,0 0 18px rgba(255,90,40,.5)}
+.head h1::after{content:"";display:block;height:3px;width:46%;margin:12px auto 0;border-radius:3px;background:linear-gradient(90deg,transparent,#ff2e3e 30%,#ff7a2e 70%,transparent);box-shadow:0 0 12px rgba(255,90,40,.8)}
+section{display:flex;flex-direction:column;gap:10px}
+h2{font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin:0;color:#ffd0d4;display:flex;align-items:center;gap:10px}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,90,40,.45),var(--line) 35%,transparent)}
+h2 i{width:8px;height:8px;border:1.5px solid #ff5a2a;transform:rotate(45deg);box-shadow:0 0 8px rgba(255,90,40,.9)}
+/* Tuto */
+.tuto{position:relative;display:flex;align-items:stretch;min-height:150px;border-radius:20px;overflow:hidden;text-decoration:none;color:#16080b;
+  background:radial-gradient(60% 80% at 100% 100%,rgba(255,90,40,.25),transparent 70%),radial-gradient(rgba(224,31,47,.12) 1px,transparent 1.4px) 0 0/14px 14px,#fbf7f4;border:1px solid #fff;box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.tuto::after{content:"";position:absolute;inset:7px;border-radius:14px;border:1px dashed rgba(224,31,47,.25);pointer-events:none}
+.tuto-txt{position:relative;z-index:1;flex:1;max-width:62%;padding:18px 0 18px 18px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px}
+.tuto-txt b{font-weight:900;font-style:italic;text-transform:uppercase;font-size:24px;line-height:.98}
+.tuto-txt b em{font-style:inherit;color:#ff5a1f}
+.tuto-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border-radius:10px;color:#fff;font-weight:700;font-size:14px;background:linear-gradient(120deg,#ff2e3e,#ff6a2a);box-shadow:0 4px 14px rgba(255,80,40,.45)}
+.tuto img{position:absolute;right:0;bottom:0;height:96%;max-width:46%;object-fit:contain;object-position:bottom right}
+/* Inscription -40 % */
+.deal{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;text-decoration:none;color:#fff;
+  background:radial-gradient(90% 70% at 85% 10%,#ff9a4a 0%,transparent 60%),linear-gradient(160deg,#f2541c,#a8180f);border:1px solid rgba(255,255,255,.18);box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.deal-pct{flex:none;display:grid;place-items:center;width:76px;height:76px;border-radius:16px;background:#fff6ec;color:#d84a10;font-weight:900;font-size:26px;transform:rotate(-4deg)}
+.deal-txt{display:flex;flex-direction:column;gap:3px}
+.deal-txt b{font-size:16px;font-weight:900;line-height:1.2}
+.deal-txt span{font-size:13px;opacity:.92}
+.back-site{align-self:center;color:var(--muted);font-size:13px;text-decoration:none;border-bottom:1px dashed var(--line)}
+footer{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase}
+</style>
+<link rel="stylesheet" href="assets/catalogue.css?v=1">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="0dbabc26-fbaa-4648-9d36-1cbf47fa7976" data-tag="catalogue"></script>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<div class="wrap">
+  <p class="open-tip"><span class="ot-ico" aria-hidden="true">⋮</span><span>Les liens ne s'ouvrent pas ? Touche <b>⋮</b> en haut à droite, puis <b>« Ouvrir dans le navigateur »</b>.</span></p>
+
+  <header class="head">
+    <a class="wm" href="/" data-umami-event="Catalogue : vers l'accueil">Clark</a>
+    <h1>Catalogue</h1>
+  </header>
+
+  <section>
+    <a class="tuto" href="https://vm.tiktok.com/ZGd47oqVL/" target="_blank" rel="noopener" data-umami-event="Tuto Boonbuy (catalogue)">
+      <span class="tuto-txt"><b>Comment commander<em>&nbsp;?</em></b><span class="tuto-btn">▶ Voir le tuto</span></span>
+      <img src="assets/sensei-tuto.webp" alt="" width="340" height="439">
+    </a>
+    <a class="deal" href="https://boonbuy.com/register?inviteCode=44O1KTNNK" target="_blank" rel="noopener" data-umami-event="Inscription Boonbuy (catalogue)">
+      <span class="deal-pct">-40%</span>
+      <span class="deal-txt"><b>Inscris-toi avec mon lien avant de commander</b><span>Coupon -40 % à l'inscription sur Boonbuy</span></span>
+    </a>
+  </section>
+
+  <section id="catalogue">
+    <h2><i></i>Mes refs</h2>
+    <p class="cat-intro">Touche un article pour l'ouvrir sur Boonbuy, avec <b>-40 %</b> grâce à mon lien.</p>
+    <div class="cat-chips" role="tablist" aria-label="Catégories"></div>
+    <div class="cat-grid" aria-live="polite"></div>
+    <button class="cat-more" type="button" hidden>Voir plus d'articles</button>
+    <p class="cat-note">Prix indicatifs, susceptibles de changer. Liens d'affiliation : une commission peut être perçue, sans surcoût pour toi.</p>
+  </section>
+
+  <a class="back-site" href="/" data-umami-event="Catalogue : voir tout le site">Voir tout mon site →</a>
+  <footer>© 2026 Clark</footer>
+</div>
+<script src="assets/catalogue.js?v=1"></script>
+<script src="assets/ouvrir.js?v=6"></script>
+</body>
+</html>

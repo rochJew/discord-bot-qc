@@ -1,0 +1,20 @@
+/* Catalogue intégré (refs + liens Boonbuy) */
+.cat-intro{margin:0;font-size:13.5px;color:var(--muted)}
+.cat-intro b{color:#fff}
+.cat-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cat-chips::-webkit-scrollbar{display:none}
+.cat-chip{flex:none;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.cat-chip[aria-selected="true"]{background:linear-gradient(120deg,#ff2e3e,#ff6a2a);border-color:transparent;color:#fff}
+.cat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cat-card{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.cat-card a.cat-main{display:flex;flex-direction:column;text-decoration:none;color:var(--fg)}
+.cat-img{position:relative;aspect-ratio:4/5;background:#fff}
+.cat-img img{display:block;width:100%;height:100%;object-fit:cover}
+.cat-price{position:absolute;left:8px;bottom:8px;padding:4px 9px;border-radius:999px;font-weight:900;font-size:13px;color:#fff;background:linear-gradient(120deg,#ff2e3e,#ff6a2a);box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.cat-body{display:flex;flex-direction:column;gap:6px;padding:9px 10px 10px}
+.cat-body b{font-size:13.5px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cat-go{font-size:12px;font-weight:700;color:#ff9a6a}
+.cat-tt{display:block;margin:0 10px 10px;padding:6px 8px;border-radius:8px;text-align:center;font-size:11.5px;font-weight:700;text-decoration:none;color:#fff;background:#111;border:1px solid #2a2a2a}
+.cat-more{align-self:center;padding:11px 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.cat-note{margin:0;font-size:11px;color:var(--muted);text-align:center;text-wrap:balance}
+@media (min-width:640px){.cat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
