@@ -23,6 +23,9 @@ def image(url,dest):
         im=Image.open(io.BytesIO(data)).convert('RGB'); w=480; im=im.resize((w,round(im.height*w/im.width)),Image.LANCZOS)
         im.save(dest,'WEBP',quality=78,method=6); return True
     except Exception as e: print('  image ratée :',url[:70],e); return False
+# Vidéos : celles de Clark (outils/catalogue-videos.json : {"nom de l'article": "lien TikTok"}), pas celles de la source
+try: VIDEOS=json.load(open('outils/catalogue-videos.json',encoding='utf-8'))
+except FileNotFoundError: VIDEOS={}
 out=[];ko=[]
 ordre=[a for a in arts if a.get('pinned')]+[a for a in arts if not a.get('pinned')]
 for n,a in enumerate(ordre,1):
@@ -31,6 +34,6 @@ for n,a in enumerate(ordre,1):
     f=f'assets/catalogue/{n:03d}.webp'
     ok=image(a.get('image',''),f)
     out.append({'nom':a.get('name','').strip(),'prix':str(a.get('price','')).strip(),'cat':(a.get('category') or '').strip(),
-                'lien':lien,'img':f if ok else '','tiktok':a.get('tiktok') or ''})
+                'lien':lien,'img':f if ok else '','tiktok':VIDEOS.get(a.get('name','').strip(),'')})
 json.dump(out,open('assets/catalogue.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
 print(len(out),'articles | sans lien convertible :',ko)
