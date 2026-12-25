@@ -26,6 +26,7 @@ body{background:var(--night);color:var(--fg);font-family:var(--display);font-siz
   background:linear-gradient(180deg,rgba(8,11,18,.35) 0%,rgba(8,11,18,.25) 35%,rgba(8,11,18,.75) 80%,var(--night) 100%),url(assets/banniere-boonbuy.webp) center 40%/cover no-repeat}
 @media (min-width:792px){.head{margin:0;border-radius:20px;min-height:280px}}
 .head a{color:inherit;text-decoration:none}
+.head .back{position:absolute;top:12px;left:12px;display:inline-flex;align-items:center;gap:6px;padding:7px 12px 7px 10px;border-radius:999px;font-size:13px;font-weight:700;color:#fff;background:rgba(8,11,18,.6);border:1px solid rgba(255,255,255,.18)}
 .wm{font-weight:900;font-style:italic;font-size:40px;line-height:.9;text-transform:uppercase;letter-spacing:-.02em;background:linear-gradient(180deg,#fff 0%,#ffe3dc 45%,#ff7a52 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #000) drop-shadow(0 0 14px rgba(255,46,62,.5))}
 .head h1{margin:4px 0 0;font-weight:900;font-style:italic;text-transform:uppercase;font-size:clamp(34px,10vw,52px);line-height:.95;text-shadow:0 3px 0 #000,0 0 18px rgba(255,90,40,.5)}
 .head h1::after{content:"";display:block;height:3px;width:46%;margin:10px auto 0;border-radius:3px;background:linear-gradient(90deg,transparent,#ff2e3e 30%,#ff7a2e 70%,transparent);box-shadow:0 0 12px rgba(255,90,40,.8)}
@@ -61,6 +62,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mon
   <p class="open-tip"><span class="ot-ico" aria-hidden="true">⋮</span><span>Les liens ne s'ouvrent pas ? Touche <b>⋮</b> en haut à droite, puis <b>« Ouvrir dans le navigateur »</b>.</span></p>
 
   <header class="head">
+    <a class="back" href="/" data-umami-event="Catalogue : retour accueil"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Accueil</a>
     <a class="wm" href="/" data-umami-event="Catalogue : vers l'accueil">Clark</a>
     <h1>Catalogue</h1>
   </header>

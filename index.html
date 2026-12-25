@@ -177,6 +177,18 @@ h2 i{width:8px;height:8px;border:1.5px solid var(--red);transform:rotate(45deg);
 .js:not(.settled) .pt-ring{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.pt-ring{animation:none!important}}
 .boon-logo{background:#ffcd9a url(assets/boonbuy.webp) center/cover!important}
+/* Bulle « Mes refs » : ouvre la page catalogue */
+.refs{position:relative;display:flex;flex-direction:column;gap:14px;padding:16px;border-radius:22px;text-decoration:none;color:#fff;overflow:hidden;
+  background:radial-gradient(80% 60% at 100% 0%,rgba(255,90,40,.3),transparent 70%),linear-gradient(165deg,#1b2131,#0f131c);
+  border:1px solid rgba(255,120,60,.4);box-shadow:0 14px 30px rgba(0,0,0,.45);transition:transform .15s ease}
+.refs:active{transform:scale(.985)}
+.refs-pics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:4px 2px 2px}
+.refs-pics img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:12px;background:#fff;box-shadow:0 6px 14px rgba(0,0,0,.35)}
+.refs-pics img:nth-child(odd){transform:rotate(-3deg)}
+.refs-pics img:nth-child(even){transform:rotate(3deg) translateY(4px)}
+.refs-txt{display:flex;flex-direction:column;gap:5px}
+.refs-txt b{font-weight:900;font-style:italic;text-transform:uppercase;font-size:32px;line-height:.95;text-shadow:0 3px 0 #000}
+.refs-txt span{font-size:13.5px;line-height:1.35;color:#c9cfdb}
 /* Encadré « ouvrir dans le navigateur » (navigateurs intégrés TikTok / Instagram) */
 .open-tip{position:relative;z-index:2;display:flex;align-items:center;gap:10px;margin:10px 0 0;padding:9px 12px;border-radius:12px;font-size:12.5px;line-height:1.35;
   color:var(--fg);background:rgba(18,23,34,.92);border:1px solid var(--red);box-shadow:0 0 0 3px rgba(255,46,62,.12),0 8px 18px rgba(0,0,0,.4)}
@@ -245,7 +257,6 @@ footer{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mon
   document.head.appendChild(s);
 })();
 </script>
-<link rel="stylesheet" href="assets/catalogue.css?v=3">
 </head>
 <body>
 <div class="sky" aria-hidden="true">
@@ -334,12 +345,18 @@ footer{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mon
 
   <!-- Dernière vidéo YouTube : à remettre quand une vidéo sera dispo -->
 
-  <section class="rise d6" id="catalogue" data-hide="honneyclarck">
+  <section class="rise d6" data-hide="honneyclarck">
     <h2><i></i>Catalogue</h2>
-    <p class="cat-intro">Mes refs à prix chinois. Touche un article pour l'ouvrir sur Boonbuy, avec <b>-40 %</b> grâce à mon lien.</p>
-    <div class="cat-chips" role="tablist" aria-label="Catégories"></div>
-    <div class="cat-grid" aria-live="polite"></div>
-    <p class="cat-note">Prix indicatifs, susceptibles de changer. Liens d'affiliation : une commission peut être perçue, sans surcoût pour toi.</p>
+    <a class="refs" href="catalogue" data-umami-event="Catalogue (accueil)">
+      <span class="refs-pics" aria-hidden="true">
+        <img src="assets/catalogue/001.webp" alt="" loading="lazy" decoding="async" width="480" height="600">
+        <img src="assets/catalogue/043.webp" alt="" loading="lazy" decoding="async" width="480" height="600">
+        <img src="assets/catalogue/088.webp" alt="" loading="lazy" decoding="async" width="480" height="600">
+        <img src="assets/catalogue/041.webp" alt="" loading="lazy" decoding="async" width="480" height="600">
+      </span>
+      <span class="refs-txt"><b>Mes refs</b><span>Vêtements, vestes, tenues de soirée et cartes Pokémon, à prix chinois.</span></span>
+      <span class="cta">Voir le catalogue<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
   </section>
 
   <footer class="rise d6">© 2026 Clark</footer>
@@ -382,7 +399,6 @@ footer{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mon
   document.querySelectorAll('[data-umami-event]').forEach(function(el){el.setAttribute('data-umami-event-variante',v||'normal')});
 })();
 </script>
-<script src="assets/catalogue.js?v=3"></script>
 <script src="assets/ouvrir.js?v=6"></script>
 </body>
 </html>
