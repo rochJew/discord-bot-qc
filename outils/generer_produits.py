@@ -1,12 +1,16 @@
 # Génère produits.html à partir de la liste P (nom, lien Boonbuy, prix achat, prix revente, note).
 # Photos : assets/produits/pNN.webp = captures Vinted entières du Google Doc (preuve de vente), 480 px de large.
 # Usage : python3 outils/generer_produits.py (depuis la racine du dépôt)
+# Nouvelles ventes : Google Doc de Clark (lien Boonbuy + prix d'achat, puis capture(s) Vinted) :
+#   https://docs.google.com/document/d/11di5bU95UzZ-aldsD1FFYSkrWW4icBmZubrlOb-y4LE
+#   lecture : …/export?format=html (images en base64) ; liens boonbuy.cc → boonbuy.com/product/…
+#   chaque capture : python3 outils/couper_captures.py capture.png assets/produits/pNN.webp
 import html
 E=html.escape
 TUTO='https://vm.tiktok.com/ZGd47oqVL/'
 BOON='https://boonbuy.com/register?inviteCode=44O1KTNNK'  # même format que le lien Beacons (passe dans TikTok)
 # (nom, lien fournisseur Boonbuy, prix d'achat, prix de revente Vinted, note)
-P=[("Peluche canette","https://boonbuy.com/product/1/0000TZgIbxTINcUiCo_ldT11jZM7PUhiAudQm8boORnFCeQ?inviteCode=44O1KTNNK","2 €","16 à 22 €","Vendue 3 fois"),
+P=[("Peluche canette","https://boonbuy.com/product/1/0000TZgIbxTINcUiCo_ldT11jZM7PUhiAudQm8boORnFCeQ?inviteCode=44O1KTNNK","2 €","16 à 22 €",""),
  ("Montre squelette rouge","https://boonbuy.com/product/0/976649825051?inviteCode=44O1KTNNK","5 €","20 €",""),
  ("Tapis chat","https://boonbuy.com/product/0/1068009054839?inviteCode=44O1KTNNK","1 €","29 €",""),
  ("Montre style Casio","https://boonbuy.com/product/0/860363172329?inviteCode=44O1KTNNK","1 €","10,99 €",""),
@@ -20,12 +24,20 @@ P=[("Peluche canette","https://boonbuy.com/product/1/0000TZgIbxTINcUiCo_ldT11jZM
  ("Veste zippée réversible","https://boonbuy.com/product/0/976871335998?inviteCode=44O1KTNNK","8 €","27 €",""),
  ("Sweat col polo","https://boonbuy.com/product/0/1079658677353?inviteCode=44O1KTNNK","15 €","40 €",""),
  ("Hoodie zippé California","https://boonbuy.com/product/0/1092759675939?inviteCode=44O1KTNNK","6 €","40 €",""),
- ("Ceinture boucle chromée","https://boonbuy.com/product/0/1043520969946?inviteCode=44O1KTNNK","1 €","9 €","")]
+ ("Ceinture boucle chromée","https://boonbuy.com/product/0/1043520969946?inviteCode=44O1KTNNK","1 €","9 €",""),
+ # Ventes du Google Doc « nouvelles ventes » (déc. 2026). Une vente = une ligne (et une capture pNN) :
+ # un produit vendu plusieurs fois apparaît plusieurs fois, avec le badge « Vendu N× ».
+ ("Veste Chicago rouge","https://boonbuy.com/product/0/1060712410269?inviteCode=44O1KTNNK","11 €","40 €",""),
+ ("Veste Chicago rouge","https://boonbuy.com/product/0/1060712410269?inviteCode=44O1KTNNK","11 €","40 €",""),
+ ("Ceinture boucle DVD","https://boonbuy.com/product/0/981485750777?inviteCode=44O1KTNNK","1 €","11,98 €",""),
+ ("Ceinture Windows","https://boonbuy.com/product/0/1074234279299?inviteCode=44O1KTNNK","1 €","13,50 €","")]
+# Nombre de ventes quand il dépasse le nombre de captures (ex. peluche vendue 3 fois, 1 seule capture)
+VENTES={1:3}
 ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>'
 # Captures au nouvel affichage Vinted (vues/favoris en blanc) : numéros des produits de P.
 # Sur la page : d'abord les ventes à l'ancien affichage, puis un intitulé, puis le nouvel affichage.
 # Toute nouvelle capture est au nouvel affichage : ajouter son numéro ici.
-NOUVEAU_FORMAT={1,2,3,4,7,8,10}
+NOUVEAU_FORMAT={1,2,3,4,7,8,10,16,17,18,19}
 ANCIENS=[k for k in range(1,len(P)+1) if k not in NOUVEAU_FORMAT]
 NOUVEAUX=[k for k in range(1,len(P)+1) if k in NOUVEAU_FORMAT]
 SEPARATEUR='''      <div class="fmt-sep" role="separator"><b>Nouvel affichage Vinted</b><span>Au-dessus : mes ventes d'avant le changement d'affichage de Vinted.</span></div>'''
@@ -35,9 +47,11 @@ HAUTEUR={k:Image.open(f'assets/produits/p{k:02d}.webp').size[1] for k in range(1
 cards=[]
 for pos,i in enumerate(ANCIENS+NOUVEAUX,1):
     n,u,a,v,note=P[i-1]
+    nb=max(VENTES.get(i,0),sum(1 for q in P if q[1]==u))
+    badge=f'<span class="multi">Vendu {nb}×</span>' if nb>1 else ''
     if i==(NOUVEAUX[0] if NOUVEAUX else None) and ANCIENS: cards.append(SEPARATEUR)
     cards.append(f'''      <a class="prod" style="--i:{pos}" href="{u}" target="_blank" rel="noopener" data-umami-event="Produit : {E(n)}">
-        <span class="prod-img"><img src="assets/produits/p{i:02d}.webp" alt="{E(n)} : capture de la vente sur Vinted" width="480" height="{HAUTEUR[i]}" loading="{'eager' if pos<=4 else 'lazy'}" decoding="async"></span>
+        <span class="prod-img">{badge}<img src="assets/produits/p{i:02d}.webp" alt="{E(n)} : capture de la vente sur Vinted" width="480" height="{HAUTEUR[i]}" loading="{'eager' if pos<=4 else 'lazy'}" decoding="async"></span>
         <span class="prod-body">
           <b>{E(n)}</b>{f'<small>{E(note)}</small>' if note else ''}
           <span class="prices"><span class="buy"><i>Acheté</i>{E(a)}</span><span class="sell"><i>Revendu</i>{E(v)}</span></span>
@@ -131,7 +145,9 @@ section{{display:flex;flex-direction:column;gap:12px}}
   transition:transform .25s,border-color .25s,box-shadow .25s;animation:rise .6s cubic-bezier(.16,.8,.2,1) calc(.05s * var(--i)) both}}
 @keyframes rise{{from{{opacity:0;transform:translateY(12px)}}to{{opacity:1;transform:none}}}}
 .prod:hover,.prod:focus-visible{{transform:translateY(-3px);border-color:rgba(255,140,0,.7);box-shadow:0 0 20px rgba(255,140,0,.25);outline:none}}
-.prod-img{{display:block;background:#151b1b}}
+.prod-img{{position:relative;display:block;background:#151b1b}}
+.multi{{position:absolute;z-index:1;top:8px;right:8px;padding:5px 10px;border-radius:999px;font-weight:900;font-size:12.5px;letter-spacing:.02em;color:#fff;
+  background:linear-gradient(120deg,#ff8c00,#ff4d1f);box-shadow:0 4px 12px rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.35)}}
 .prod-img img{{display:block;width:100%;height:auto}}
 .prod-body{{display:flex;flex-direction:column;gap:6px;padding:10px 10px 12px}}
 .prod-body b{{font-size:14px;line-height:1.2}}
@@ -191,7 +207,7 @@ footer{{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mo
   </section>
 
   <section>
-    <h2><i></i>Mes produits vendus · {len(P)}</h2>
+    <h2><i></i>Mes produits vendus · {len({q[1] for q in P})}</h2>
     <div class="grid">
 {chr(10).join(cards)}
     </div>

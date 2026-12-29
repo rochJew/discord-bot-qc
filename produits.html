@@ -85,7 +85,9 @@ section{display:flex;flex-direction:column;gap:12px}
   transition:transform .25s,border-color .25s,box-shadow .25s;animation:rise .6s cubic-bezier(.16,.8,.2,1) calc(.05s * var(--i)) both}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .prod:hover,.prod:focus-visible{transform:translateY(-3px);border-color:rgba(255,140,0,.7);box-shadow:0 0 20px rgba(255,140,0,.25);outline:none}
-.prod-img{display:block;background:#151b1b}
+.prod-img{position:relative;display:block;background:#151b1b}
+.multi{position:absolute;z-index:1;top:8px;right:8px;padding:5px 10px;border-radius:999px;font-weight:900;font-size:12.5px;letter-spacing:.02em;color:#fff;
+  background:linear-gradient(120deg,#ff8c00,#ff4d1f);box-shadow:0 4px 12px rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.35)}
 .prod-img img{display:block;width:100%;height:auto}
 .prod-body{display:flex;flex-direction:column;gap:6px;padding:10px 10px 12px}
 .prod-body b{font-size:14px;line-height:1.2}
@@ -145,7 +147,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mon
   </section>
 
   <section>
-    <h2><i></i>Mes produits vendus · 15</h2>
+    <h2><i></i>Mes produits vendus · 18</h2>
     <div class="grid">
       <a class="prod" style="--i:1" href="https://boonbuy.com/product/0/1058185188862?inviteCode=44O1KTNNK" target="_blank" rel="noopener" data-umami-event="Produit : Tapis vinyle">
         <span class="prod-img"><img src="assets/produits/p05.webp" alt="Tapis vinyle : capture de la vente sur Vinted" width="480" height="794" loading="eager" decoding="async"></span>
@@ -213,9 +215,9 @@ footer{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mon
       </a>
       <div class="fmt-sep" role="separator"><b>Nouvel affichage Vinted</b><span>Au-dessus : mes ventes d'avant le changement d'affichage de Vinted.</span></div>
       <a class="prod" style="--i:9" href="https://boonbuy.com/product/1/0000TZgIbxTINcUiCo_ldT11jZM7PUhiAudQm8boORnFCeQ?inviteCode=44O1KTNNK" target="_blank" rel="noopener" data-umami-event="Produit : Peluche canette">
-        <span class="prod-img"><img src="assets/produits/p01.webp" alt="Peluche canette : capture de la vente sur Vinted" width="480" height="798" loading="lazy" decoding="async"></span>
+        <span class="prod-img"><span class="multi">Vendu 3×</span><img src="assets/produits/p01.webp" alt="Peluche canette : capture de la vente sur Vinted" width="480" height="798" loading="lazy" decoding="async"></span>
         <span class="prod-body">
-          <b>Peluche canette</b><small>Vendue 3 fois</small>
+          <b>Peluche canette</b>
           <span class="prices"><span class="buy"><i>Acheté</i>2 €</span><span class="sell"><i>Revendu</i>16 à 22 €</span></span>
           <span class="go">Voir le fournisseur<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
         </span>
@@ -265,6 +267,38 @@ footer{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mon
         <span class="prod-body">
           <b>Tapis de souris XXL manga</b>
           <span class="prices"><span class="buy"><i>Acheté</i>1 €</span><span class="sell"><i>Revendu</i>22,50 €</span></span>
+          <span class="go">Voir le fournisseur<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+        </span>
+      </a>
+      <a class="prod" style="--i:16" href="https://boonbuy.com/product/0/1060712410269?inviteCode=44O1KTNNK" target="_blank" rel="noopener" data-umami-event="Produit : Veste Chicago rouge">
+        <span class="prod-img"><span class="multi">Vendu 2×</span><img src="assets/produits/p16.webp" alt="Veste Chicago rouge : capture de la vente sur Vinted" width="480" height="704" loading="lazy" decoding="async"></span>
+        <span class="prod-body">
+          <b>Veste Chicago rouge</b>
+          <span class="prices"><span class="buy"><i>Acheté</i>11 €</span><span class="sell"><i>Revendu</i>40 €</span></span>
+          <span class="go">Voir le fournisseur<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+        </span>
+      </a>
+      <a class="prod" style="--i:17" href="https://boonbuy.com/product/0/1060712410269?inviteCode=44O1KTNNK" target="_blank" rel="noopener" data-umami-event="Produit : Veste Chicago rouge">
+        <span class="prod-img"><span class="multi">Vendu 2×</span><img src="assets/produits/p17.webp" alt="Veste Chicago rouge : capture de la vente sur Vinted" width="480" height="719" loading="lazy" decoding="async"></span>
+        <span class="prod-body">
+          <b>Veste Chicago rouge</b>
+          <span class="prices"><span class="buy"><i>Acheté</i>11 €</span><span class="sell"><i>Revendu</i>40 €</span></span>
+          <span class="go">Voir le fournisseur<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+        </span>
+      </a>
+      <a class="prod" style="--i:18" href="https://boonbuy.com/product/0/981485750777?inviteCode=44O1KTNNK" target="_blank" rel="noopener" data-umami-event="Produit : Ceinture boucle DVD">
+        <span class="prod-img"><img src="assets/produits/p18.webp" alt="Ceinture boucle DVD : capture de la vente sur Vinted" width="480" height="784" loading="lazy" decoding="async"></span>
+        <span class="prod-body">
+          <b>Ceinture boucle DVD</b>
+          <span class="prices"><span class="buy"><i>Acheté</i>1 €</span><span class="sell"><i>Revendu</i>11,98 €</span></span>
+          <span class="go">Voir le fournisseur<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+        </span>
+      </a>
+      <a class="prod" style="--i:19" href="https://boonbuy.com/product/0/1074234279299?inviteCode=44O1KTNNK" target="_blank" rel="noopener" data-umami-event="Produit : Ceinture Windows">
+        <span class="prod-img"><img src="assets/produits/p19.webp" alt="Ceinture Windows : capture de la vente sur Vinted" width="480" height="778" loading="lazy" decoding="async"></span>
+        <span class="prod-body">
+          <b>Ceinture Windows</b>
+          <span class="prices"><span class="buy"><i>Acheté</i>1 €</span><span class="sell"><i>Revendu</i>13,50 €</span></span>
           <span class="go">Voir le fournisseur<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
         </span>
       </a>
