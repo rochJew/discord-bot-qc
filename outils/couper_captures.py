@@ -1,28 +1,35 @@
-# Coupe chaque capture Vinted juste sous le prix de vente (lu par OCR), puis l'enregistre
-# en WebP 480 px de large dans assets/produits/pNN.webp.
-# Usage : python3 outils/couper_captures.py <dossier_captures_png> [assets/produits]
-# Les captures doivent s'appeler pNN_1.png (NN = numéro du produit, dans l'ordre du Google Doc).
-import sys,re,glob,os
+# Coupe une capture de vente Vinted pile sous le prix, puis l'enregistre en WebP 480 px de large.
+# Marche avec l'ancien format (vues/favoris en gris) et le nouveau (vues/favoris en blanc) :
+# on repère la bande verte « Vendu », puis la dernière ligne de texte en dessous (= le prix),
+# et on coupe juste sous elle, avec la même petite marge pour toutes les images
+# (si la capture est déjà coupée trop court, on complète avec la couleur du fond).
+# Usage : python3 outils/couper_captures.py <capture.png|webp|jpg> <assets/produits/pNN.webp> [...]
+#         (par paires : capture puis destination ; une image déjà dans assets/produits peut être
+#          donnée comme capture ET destination pour la recadrer)
+import sys
+import numpy as np
 from PIL import Image
-from rapidocr_onnxruntime import RapidOCR
-src=sys.argv[1]; dst=sys.argv[2] if len(sys.argv)>2 else 'assets/produits'
-ocr=RapidOCR()
-PRIX=re.compile(r'^\s*\d{1,4}[,.]\d{2}')  # « € » est parfois mal lu : on repère le montant 00,00
-for f in sorted(glob.glob(os.path.join(src,'p*_1.png'))):
-    n=int(re.search(r'p(\d+)_1',f).group(1))
-    im=Image.open(f).convert('RGB'); W,H=im.size
-    res,_=ocr(f)
-    # 1er prix sous la photo (le bandeau « Vendu » est à mi-hauteur) : c'est le prix de vente
-    lignes=sorted([(min(p[1] for p in box),max(p[1] for p in box),txt) for box,txt,_ in (res or []) if PRIX.search(txt) and 'incl' not in txt.lower()])
-    lignes=[l for l in lignes if l[0]>H*0.45]
-    if not lignes:  # montant illisible (ex. « 9,00 € » lu « 3 00'6 ») : 1re ligne chiffrée qui n'est ni vues ni favoris
-        lignes=sorted([(min(p[1] for p in box),max(p[1] for p in box),txt) for box,txt,_ in (res or [])
-                       if min(p[1] for p in box)>H*0.45 and re.search(r'\d',txt) and not re.search(r'vue|favori|mm|cm|ans|taille',txt,re.I)])
-    if not lignes: print(f'p{n:02d} : prix non trouvé, capture gardée entière'); bas=H
-    else:
-        y0,y1,txt=lignes[0]; bas=min(H,int(y1+max(8,(y1-y0)*0.45)))
-        suivantes=[min(p[1] for p in box) for box,_,_ in (res or []) if min(p[1] for p in box)>y1-2]
-        if suivantes: bas=min(bas,int(min(suivantes))-3)   # ne jamais mordre sur la ligne suivante
-        print(f'p{n:02d} : prix « {txt} » -> coupe à {bas}/{H}px')
-    c=im.crop((0,0,W,bas)); w=480; c=c.resize((w,round(c.height*w/c.width)),Image.LANCZOS)
-    c.save(os.path.join(dst,f'p{n:02d}.webp'),'WEBP',quality=80,method=6)
+LARGEUR=480
+MARGE=0.025          # marge sous le prix, en part de la largeur (12 px sur 480)
+
+def couper(src,dst):
+    im=Image.open(src).convert('RGB'); w,h=im.size
+    rgb=np.asarray(im).astype(int); gris=rgb.mean(2)
+    vert=(rgb[:,:,1]-rgb[:,:,0]>60)&(rgb[:,:,1]>120)
+    lignes_vertes=np.where(vert.sum(1)>w*0.4)[0]
+    if not len(lignes_vertes): raise SystemExit(f'{src} : bande « Vendu » introuvable')
+    fin=int(lignes_vertes.max())
+    zone=slice(int(w*0.03),int(w*0.06))
+    fond=int(np.median(gris[fin+5:,zone])); couleur=tuple(int(v) for v in np.median(rgb[fin+5:,zone].reshape(-1,3),0))
+    texte=(gris[:,int(w*0.05):int(w*0.7)]>fond+60).sum(1)>max(2,w//400)
+    rangs=[y for y in range(fin+3,h) if texte[y]]
+    if not rangs: raise SystemExit(f'{src} : prix introuvable sous la bande « Vendu »')
+    bas=rangs[-1]+1+round(w*MARGE)
+    out=Image.new('RGB',(w,bas),couleur); out.paste(im.crop((0,0,w,min(h,bas))),(0,0))
+    out=out.resize((LARGEUR,round(bas*LARGEUR/w)),Image.LANCZOS)
+    out.save(dst,'WEBP',quality=80,method=6)
+    print(f'{dst} : {w}x{h} → coupée à y={bas} ({"complétée" if bas>h else "ok"}) → {out.size[0]}x{out.size[1]}')
+
+a=sys.argv[1:]
+if not a or len(a)%2: raise SystemExit(__doc__ or 'Usage : couper_captures.py <capture> <destination> [...]')
+for i in range(0,len(a),2): couper(a[i],a[i+1])

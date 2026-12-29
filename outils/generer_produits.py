@@ -22,10 +22,22 @@ P=[("Peluche canette","https://boonbuy.com/product/1/0000TZgIbxTINcUiCo_ldT11jZM
  ("Hoodie zippé California","https://boonbuy.com/product/0/1092759675939?inviteCode=44O1KTNNK","6 €","40 €",""),
  ("Ceinture boucle chromée","https://boonbuy.com/product/0/1043520969946?inviteCode=44O1KTNNK","1 €","9 €","")]
 ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>'
+# Captures au nouvel affichage Vinted (vues/favoris en blanc) : numéros des produits de P.
+# Sur la page : d'abord les ventes à l'ancien affichage, puis un intitulé, puis le nouvel affichage.
+# Toute nouvelle capture est au nouvel affichage : ajouter son numéro ici.
+NOUVEAU_FORMAT={1,2,3,4,7,8,10}
+ANCIENS=[k for k in range(1,len(P)+1) if k not in NOUVEAU_FORMAT]
+NOUVEAUX=[k for k in range(1,len(P)+1) if k in NOUVEAU_FORMAT]
+SEPARATEUR='''      <div class="fmt-sep" role="separator"><b>Nouvel affichage Vinted</b><span>Au-dessus : mes ventes d'avant le changement d'affichage de Vinted.</span></div>'''
+from PIL import Image
+# hauteur réelle de chaque capture (coupée sous le prix) : la carte s'arrête pile sous le prix
+HAUTEUR={k:Image.open(f'assets/produits/p{k:02d}.webp').size[1] for k in range(1,len(P)+1)}
 cards=[]
-for i,(n,u,a,v,note) in enumerate(P,1):
-    cards.append(f'''      <a class="prod" style="--i:{i}" href="{u}" target="_blank" rel="noopener" data-umami-event="Produit : {E(n)}">
-        <span class="prod-img"><img src="assets/produits/p{i:02d}.webp" alt="{E(n)} : capture de la vente sur Vinted" width="480" height="800" loading="{'eager' if i<=4 else 'lazy'}"></span>
+for pos,i in enumerate(ANCIENS+NOUVEAUX,1):
+    n,u,a,v,note=P[i-1]
+    if i==(NOUVEAUX[0] if NOUVEAUX else None) and ANCIENS: cards.append(SEPARATEUR)
+    cards.append(f'''      <a class="prod" style="--i:{pos}" href="{u}" target="_blank" rel="noopener" data-umami-event="Produit : {E(n)}">
+        <span class="prod-img"><img src="assets/produits/p{i:02d}.webp" alt="{E(n)} : capture de la vente sur Vinted" width="480" height="{HAUTEUR[i]}" loading="{'eager' if pos<=4 else 'lazy'}" decoding="async"></span>
         <span class="prod-body">
           <b>{E(n)}</b>{f'<small>{E(note)}</small>' if note else ''}
           <span class="prices"><span class="buy"><i>Acheté</i>{E(a)}</span><span class="sell"><i>Revendu</i>{E(v)}</span></span>
@@ -41,6 +53,7 @@ page=f'''<!doctype html>
 <meta name="description" content="Les produits que j'achète en Chine et revends sur Vinted, avec la preuve de chaque vente et le lien du fournisseur.">
 <title>Clark — Mes produits</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
 /* Page produits HonneyClarck : même identité que le site, ambiance orange */
@@ -107,14 +120,19 @@ section{{display:flex;flex-direction:column;gap:12px}}
 .warn i{{flex:none;font-style:normal}}
 /* Grille produits */
 .grid{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.fmt-sep{{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:4px;margin:12px 0 2px;text-align:center}}
+.fmt-sep b{{display:flex;align-items:center;gap:10px;width:100%;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#ffe0bf}}
+.fmt-sep b::before,.fmt-sep b::after{{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(255,170,90,.55))}}
+.fmt-sep b::after{{background:linear-gradient(90deg,rgba(255,170,90,.55),transparent)}}
+.fmt-sep span{{font-size:12.5px;color:#a9a39a;text-wrap:balance}}
 @media (min-width:640px){{.grid{{grid-template-columns:repeat(3,minmax(0,1fr))}}}}
 @media (min-width:860px){{.grid{{grid-template-columns:repeat(4,minmax(0,1fr))}}}}
 .prod{{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;text-decoration:none;color:var(--fg);background:var(--card);border:1px solid var(--line);
   transition:transform .25s,border-color .25s,box-shadow .25s;animation:rise .6s cubic-bezier(.16,.8,.2,1) calc(.05s * var(--i)) both}}
 @keyframes rise{{from{{opacity:0;transform:translateY(12px)}}to{{opacity:1;transform:none}}}}
 .prod:hover,.prod:focus-visible{{transform:translateY(-3px);border-color:rgba(255,140,0,.7);box-shadow:0 0 20px rgba(255,140,0,.25);outline:none}}
-.prod-img{{display:block;aspect-ratio:480/800;background:#151b1b}}
-.prod-img img{{display:block;width:100%;height:100%;object-fit:contain;object-position:top center}}
+.prod-img{{display:block;background:#151b1b}}
+.prod-img img{{display:block;width:100%;height:auto}}
 .prod-body{{display:flex;flex-direction:column;gap:6px;padding:10px 10px 12px}}
 .prod-body b{{font-size:14px;line-height:1.2}}
 .prod-body small{{font-size:11.5px;color:var(--muted);margin-top:-3px}}
@@ -156,7 +174,7 @@ footer{{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mo
         <b>Comment commander<em>&nbsp;?</em></b>
         <span class="tuto-btn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Voir le tuto</span>
       </span>
-      <img class="tuto-img" src="assets/sensei-tuto.webp" alt="" width="340" height="439">
+      <img decoding="async" class="tuto-img" src="assets/sensei-tuto.webp" alt="" width="340" height="439">
     </a>
 
     <a class="deal" href="{BOON}" target="_blank" rel="noopener" data-umami-event="Inscription (produits)">
