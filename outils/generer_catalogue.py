@@ -98,3 +98,5 @@ json.dump(out,open('assets/catalogue.json','w',encoding='utf-8'),ensure_ascii=Fa
 from collections import Counter
 print(len(out),'articles | sans lien convertible :',ko)
 for r,k in Counter(x['rubrique'] for x in out).items(): print(f'  {CAT_DE[r]} > {r} : {k}')
+# Adresses des images versionnées (?v=empreinte) : une image remplacée se recharge tout de suite chez les visiteurs
+import subprocess,sys;subprocess.run([sys.executable,'outils/versionner.py'],check=True)

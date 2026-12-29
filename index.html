@@ -59,7 +59,7 @@ body{background:var(--night);color:var(--fg);font-family:var(--body);font-size:1
 .d6{--d:.36s}
 /* ===== Bannière photo ===== */
 .hero{position:relative;margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)))}
-.banner{height:310px;position:relative;overflow:hidden;background:url(assets/banniere-boonbuy.webp) center 40%/cover;
+.banner{height:310px;position:relative;overflow:hidden;background:url(assets/banniere-boonbuy.webp?v=d6a06561) center 40%/cover;
   -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 48%,rgba(0,0,0,.75) 66%,rgba(0,0,0,.3) 84%,transparent 100%);
   mask-image:linear-gradient(180deg,#000 0%,#000 48%,rgba(0,0,0,.75) 66%,rgba(0,0,0,.3) 84%,transparent 100%)}
 .banner img{display:none}
@@ -176,7 +176,7 @@ h2 i{width:8px;height:8px;border:1.5px solid var(--red);transform:rotate(45deg);
 .photo-tip p{margin:0;padding:0 4px;font-size:13.5px;color:var(--muted)}
 .js:not(.settled) .pt-ring{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.pt-ring{animation:none!important}}
-.boon-logo{background:#ffcd9a url(assets/boonbuy.webp) center/cover!important}
+.boon-logo{background:#ffcd9a url(assets/boonbuy.webp?v=b9d36a59) center/cover!important}
 /* Bulle « Mes refs » : ouvre la page catalogue */
 .refs{position:relative;display:flex;flex-direction:column;gap:14px;padding:16px;border-radius:22px;text-decoration:none;color:#fff;overflow:hidden;
   background:radial-gradient(80% 60% at 100% 0%,rgba(255,90,40,.3),transparent 70%),linear-gradient(165deg,#1b2131,#0f131c);
@@ -323,7 +323,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mon
     <h2><i></i>Astuce</h2>
     <div class="photo-tip">
       <div class="pt-shot">
-        <img decoding="async" src="assets/recherche-photo.webp" alt="Barre de recherche LoveGoBuy, icône appareil photo entourée" width="630" height="123" loading="lazy">
+        <img decoding="async" src="assets/recherche-photo.webp?v=6d04b1c6" alt="Barre de recherche LoveGoBuy, icône appareil photo entourée" width="630" height="123" loading="lazy">
         <span class="pt-ring" aria-hidden="true"></span>
       </div>
       <b>Trouve un article avec une photo</b>
@@ -349,10 +349,10 @@ footer{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mon
     <h2><i></i>Catalogue</h2>
     <a class="refs" href="catalogue" data-umami-event="Catalogue (accueil)">
       <span class="refs-pics" aria-hidden="true">
-        <img src="assets/catalogue/001.webp" alt="" loading="lazy" decoding="async" width="480" height="600">
-        <img src="assets/catalogue/043.webp" alt="" loading="lazy" decoding="async" width="480" height="600">
-        <img src="assets/catalogue/088.webp" alt="" loading="lazy" decoding="async" width="480" height="600">
-        <img src="assets/catalogue/041.webp" alt="" loading="lazy" decoding="async" width="480" height="600">
+        <img src="assets/catalogue/001.webp?v=ebf71fa4" alt="" loading="lazy" decoding="async" width="480" height="600">
+        <img src="assets/catalogue/043.webp?v=79242a69" alt="" loading="lazy" decoding="async" width="480" height="600">
+        <img src="assets/catalogue/088.webp?v=0cda816e" alt="" loading="lazy" decoding="async" width="480" height="600">
+        <img src="assets/catalogue/041.webp?v=dc37aea8" alt="" loading="lazy" decoding="async" width="480" height="600">
       </span>
       <span class="refs-txt"><b>Mes refs</b><span>Vêtements, vestes, tenues de soirée et cartes Pokémon, à prix chinois.</span></span>
       <span class="cta">Voir le catalogue<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
@@ -399,6 +399,6 @@ footer{text-align:center;color:var(--muted);font-size:11px;font-family:var(--mon
   document.querySelectorAll('[data-umami-event]').forEach(function(el){el.setAttribute('data-umami-event-variante',v||'normal')});
 })();
 </script>
-<script src="assets/ouvrir.js?v=7"></script>
+<script src="assets/ouvrir.js?v=9b865a32"></script>
 </body>
 </html>

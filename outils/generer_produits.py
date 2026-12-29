@@ -226,3 +226,5 @@ open('produits.html','w',encoding='utf-8').write(page)
 red=['# Généré par outils/generer_produits.py — redirections vers Boonbuy (302)',f'/go/inscription {BOON} 302']
 red+=[f'/go/p{i:02d} {u} 302' for i,(n,u,a,v,note) in enumerate(P,1)]
 open('_redirects','w',encoding='utf-8').write('\n'.join(red)+'\n');print('produits.html',len(P),'produits')
+# Adresses des images versionnées (?v=empreinte) : une image remplacée se recharge tout de suite chez les visiteurs
+import subprocess,sys;subprocess.run([sys.executable,'outils/versionner.py'],check=True)
