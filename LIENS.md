@@ -15,3 +15,13 @@ Tous affichent la page principale, sauf HonneyClarck (page produits).
 
 Ancien lien HonneyClarck encore valable (redirige vers la page produits) :
 https://clarck-in-china.com/?utm_source=tiktok&utm_medium=bio&utm_content=honneyclarck
+
+## Page « 3 petits points » (TikTok)
+
+Dans TikTok (qui bloque Boonbuy), chaque lien Boonbuy du site passe par
+https://clarck-in-china.com/ouvrir : elle explique « ••• → Ouvrir dans le navigateur ».
+Une fois dans le navigateur, elle renvoie direct sur l'article, code d'invitation compris.
+Ailleurs (Instagram, YouTube, Safari, Chrome), les liens vont direct sur Boonbuy.
+
+- Voir la page sans TikTok : https://clarck-in-china.com/ouvrir?apercu=1
+- Dans Umami : pages vues de `/ouvrir` = visiteurs TikTok qui ont cliqué sur un lien Boonbuy.
